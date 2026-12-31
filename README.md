@@ -1,0 +1,1 @@
+# Uniform-Dynamical-Mordell-Lang-for-Endomorphisms-of-the-Projective-Plane-over-Number-Fields
