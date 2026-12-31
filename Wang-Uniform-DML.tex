@@ -1,0 +1,2614 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=30mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,65,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Uniform Dynamical Mordell-Lang for Endomorphisms of the Projective Plane over Number Fields},pdfauthor={Hanyong Wang},pdfsubject={Arithmetic dynamics},pdfkeywords={Dynamical Mordell-Lang, uniformity, projective plane, postcritical finiteness}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\pagestyle{myheadings}
+\markboth{Hanyong Wang}{\small Hanyong Wang\hfill Uniform dynamical Mordell--Lang for the plane\qquad}
+\raggedbottom
+\title{\bfseries\LARGE Uniform Dynamical Mordell--Lang for\\ Endomorphisms of the Projective Plane\\ over Number Fields}
+\author{Hanyong Wang}
+\date{\small 31 December 2026 \quad$\cdot$\quad Preprint, version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a number field $K$, an endomorphism $f$ of the projective plane of algebraic degree at least two, and a closed target $Y$. We prove that the sets of $K$-rational points whose $n$-th iterates lie in $Y$ form an eventually periodic sequence. Thus both the starting time and the period are independent of the initial point. The proof reduces failure of uniformity to a backward chain of curves of increasing degree and geometric genus at most one. In the postcritically finite case we study monodromy on finite segments of the chain, use reduction over a single finite field to control gaps between nontrivial covers, and obtain compatible parabolic orbifold structures. Elliptic and multiplicative parametrizations then give separate obstructions to degree growth. The argument relies on recent preprint results on curves on surfaces of general type, collision loci, and surface dynamics. No effective bounds are claimed.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Arithmetic dynamics, uniformity, preimages, postcritically finite maps, algebraic webs, monodromy.
+
+\medskip
+\noindent\textbf{Mathematics Subject Classification (2020).} 37P55, 37P15, 14G05.
+\tableofcontents
+\clearpage
+
+\section{Introduction and main result}\label{sec:intro}
+Let $f$ be a self-map of a set $X$. For a target $Y$ the usual dynamical Mordell--Lang problem asks for the structure of
+\[
+ \{n\geq 0:f^n(x)\in Y\}
+\]
+for one $x$. We transpose the two variables. At each time $n$ we record \emph{all} initial points which hit $Y$. A repetition in this sequence of subsets propagates forever, since its transition law is inverse image under $f$. A repetition for each individual orbit does not imply a repetition of these subsets. For instance, on the affine line with $f(t)=t+1$ the point $-j$ hits zero exactly at time $j$.
+
+\begin{theorem}[Uniform dynamical Mordell--Lang]\label{thm:main}
+Let $K$ be a number field, let $f:\mathbf P^2_K\to\mathbf P^2_K$ be an endomorphism of algebraic degree $d\ge2$, and let $Y$ be a closed subvariety of the plane. There exist integers $M\ge0$ and $P\ge1$ depending only on $K,f,Y$ such that
+\[
+ \forall x\in\mathbf P^2(K)\quad\forall n\ge M,\qquad
+ f^{n+P}(x)\in Y\quad\Longleftrightarrow\quad f^n(x)\in Y.
+\]
+No invariance assumption on $Y$ is required.
+\end{theorem}
+
+For each $x$ the hitting set is consequently the union of a subset of $[0,M)$ and progressions starting in $[M,M+P)$ with difference $P$. In particular every nonempty hitting set has minimum less than $M+P$. The time of first entry is the focus of Matsuzawa and Sano \cite[Question 4.1]{MS}, who give counterexamples in other settings and a positive result for products of polynomials and the diagonal.
+
+For related work on uniformity for the plane, see Sun, Xia and Hu \cite[Theorem 1.5]{SXH}.
+
+\paragraph{External results used in the proof.}
+We specify the versions used, since several of the sources are recent preprints. All geometric assertions are used in characteristic zero. We fix an embedding into $\mathbf C$ for complex arguments.
+\begin{enumerate}
+\item[(G)] For a fixed smooth projective complex surface of general type, a fixed ample divisor and a fixed genus bound, the degrees of all integral curves of geometric genus at most this bound are bounded. We use the assertion in He--Jian \cite[Lemma 1.2]{HJ}. It is the bound on \emph{geometric} genus that is needed, even for highly singular plane images.
+\item[(H)] We use the first-collision dichotomy and the description of its parabolic case in \cite[Theorem 4.1 and \S4.4]{HJ}, the bound for multisections in \cite[Lemma 5.2]{HJ}, and the geometric alternative of \cite[Proposition 8.1]{HJ} for a wandering critical component. The applications, including the nonconstant field automorphism in the polynomial case, are detailed in Section~\ref{sec:pencil}.
+\item[(D)] For a nonspecial rational map of the line we use the divergence of normalized genera of first-collision components in Goel \cite[Theorem D]{Goe}. The normalization is by projection degree, as specified in Section~\ref{sec:web}.
+\item[(L)] We use the surface results and local estimates of Luo--Meng \cite[Proposition 2.14, Theorem 4.2, Corollary 4.5 and the proof of Proposition 4.7]{LM} in the analysis of families with base points in Section~\ref{sec:highbase}.
+\end{enumerate}
+These preprints supply the stated results and their dependencies. In particular the argument does not attempt to derive (G) from a pointwise Mordell--Lang theorem. We use the usual established theorems on heights, curves, surface classification, dynamics of webs, and equidistribution in the forms indicated where they enter.
+
+\paragraph{Organization.}
+The arithmetic reduction produces a chain of curves of increasing degree. Maps preserving pencils or webs can be treated directly. In the remaining case the positive critical images form a fixed divisor. The difficult step is to pass from bounded ramification data to compatible structures on an infinite tail of covers. For a fixed number of steps we realize monodromy on a surface. Ruling out surfaces fibred over curves of large genus is essential to obtain a group bound independent of the number of steps. A reduction argument then permits overlapping finite segments to be joined. The two possible types of uniformizing curves lead to quite different final arguments, one analytic and one arithmetic.
+
+
+\section{From rational inverse images to curves}\label{sec:curves}
+All closed sets in the argument carry their reduced structures. We may replace $Y$ by the geometric Zariski closure of $Y\cap\mathbf P^2(K)$. This also handles a target originally defined over an extension of $K$. The empty set and the whole plane are immediate, so suppose that $Y$ is proper and nonempty. Put
+\[
+ S_n=\{x\in\mathbf P^2(K): f^n(x)\in Y\},\qquad Z_n=\overline{S_n}^{\,\mathrm{Zar}}\subset\mathbf P^2_{\overline K}.
+\]
+Since $Z_n\subset(f^n)^{-1}Y$, we have $Z_n(K)=S_n$. Every geometric component of $Z_n$ has a dense set of $K$-points off the other components. This implies by descent that the component itself is defined over $K$.
+
+\begin{proposition}[Degree criterion]\label{prop:criterion}
+The following are equivalent.
+\begin{enumerate}
+\item The sequence $(S_n)$ is eventually periodic.
+\item The degrees of the individual curve components of all $Z_n$ are bounded.
+\item There is no infinite sequence of pairwise distinct geometrically integral curves $C_i$ with
+\[
+ C_0\subset Y,\qquad f(C_i)=C_{i-1}\ (i\ge1),\qquad
+ \# C_i(K)=\infty\ (i\ge0).
+\]
+\end{enumerate}
+Along every such sequence $\deg C_i\to\infty$.
+\end{proposition}
+\begin{proof}
+The pullback of the hyperplane class is $d$ times that class, so $f$ contracts no curve. It is finite and surjective of degree $d^2$. Given a component $V$, set
+\[
+ T(V)=\overline{\{x\in\mathbf P^2(K):f(x)\in V\}}^{\,\mathrm{Zar}} .
+\]
+Then $Z_{n+1}$ is the union of $T(V)$ over the components of $Z_n$. Each curve component of $T(V)$ maps onto $V$ and has infinitely many rational points. Conversely, every such curve above $V$ is a component of $T(V)$. Thus the directed graph of reachable curves has finitely many starting vertices and finite out-degree. Every reached curve occurs as a component of some $Z_n$, since these closed sets have dimension at most one.
+
+Let $h$ be absolute logarithmic projective height, as in \cite{Sil}. Choose $c\ge0$ with
+$|h(fQ)-dh(Q)|\le c$ for all algebraic points. Each initial curve has a dense set of algebraic points of bounded height. Indeed projection from a point off the curve is a finite morphism to the line with pullback of $\mathcal O(1)$ equal to the hyperplane bundle. Pull back the roots of unity and use functoriality of heights. Choose a common bound $H\ge c$ for these sets. Pulling the sets back along any curve path gives dense sets of height at most $H$ since $(H+c)/d\le H$.
+
+For fixed $D\ge1$, take the $D$-uple Veronese image of a reachable curve of degree at most $D$. Its linear span determines the curve: the defining equation multiplied by all monomials of complementary degree cuts out the curve set-theoretically. Choose $s$ vectors representing a projective basis of the span from the dense set above, where $s$ is its vector-space dimension. The exterior product represents a $K$-rational Pl\"ucker point. The determinant expansion bounds its height by
+\[
+ s D H+\log(s!).
+\]
+Indeed the local maximum norm of the minors is bounded by the product of the vector norms, with the additional factor $s!$ at archimedean places. Northcott's theorem now gives only finitely many spans, hence finitely many reachable curves of degree at most $D$. No bound on the degrees of intermediate curves was used.
+
+If infinitely many curves are reached, choose one predecessor on a shortest path for each noninitial vertex. The resulting finitely branching forest has an infinite simple path by K\"onig's lemma. Its degrees tend to infinity by the preceding paragraph. Conversely, a path as in (3) would give infinitely many reached curves. If the curve vertices are finite, isolated points can first arise only at level zero or from one of the finitely many sets $T(V)$ for these curves. All further point predecessors have bounded height by the same inequality. Northcott over $K$ gives a finite set of points. Hence only finitely many $Z_n$, and therefore only finitely many $S_n$, occur. The identity $S_{n+1}=f^{-1}(S_n)\cap\mathbf P^2(K)$ makes every repetition permanent. Finally (1) implies (2) by taking closures.
+\end{proof}
+
+\subsection{The standing chain}
+Assume henceforth that uniformity fails and choose a path as in Proposition~\ref{prop:criterion}. Write $\nu_i:E_i\to C_i\hookrightarrow\mathbf P^2$ for the normalization map and $u_i:E_i\to E_{i-1}$ for the induced finite morphism. Put $m_i=\deg C_i$, $e_i=\deg u_i$, and write $U_{i,k}=u_{i+1}\circ\cdots\circ u_{i+k}$. Then
+\begin{equation}\label{eq:degrees}
+ f\nu_i=\nu_{i-1}u_i,\qquad
+ e_i m_{i-1}=d m_i,\qquad 1\le e_i\le d^2,\qquad
+ \deg U_{i,k}=d^k m_{i+k}/m_i .
+\end{equation}
+Here we used the projection formula and the bound on a geometric fibre of the finite flat plane map. In particular $e_i>d$ infinitely often. After removing finitely many singular points the normalization still has infinitely many $K$-points. Faltings' theorem \cite{Falt} gives $g(E_i)\le1$. By Riemann--Hurwitz, on a tail either all $E_i$ are elliptic curves and all arrows are \'etale, or all $E_i$ are isomorphic to $\mathbf P^1_K$. We may drop any finite initial part and relabel. When working with an iterate $f^a$ we take the subsequence $C_{ai}$, with the corresponding composite arrows. This operation preserves distinctness and divergence of degrees.
+
+\begin{lemma}[Tuples of fixed depth]\label{lem:tuples}
+Fix positive integers $k,r$. Every normalized component of the $r$-fold fibre product of $E_{i+k}$ over $E_i$ for $U_{i,k}$ has genus bounded solely in terms of $d,k,r$. Each coordinate map onto $E_{i+k}$ is surjective. The same genus bound holds for the normalization of any nonconstant curve image of that component.
+\end{lemma}
+\begin{proof}
+Put $D=d^{2k}$. The degree to $E_i$ is at most $D^r$. The only possible branch values are those of $U_{i,k}$, at most $2D$ by Riemann--Hurwitz. The product is finite flat over the base curve and generically \'etale, hence has no vertical components. On each normalization Riemann--Hurwitz bounds the genus by $1+D^{r+1}$. Surjectivity follows from finiteness over the base and the assertion for images follows by another application of the same formula.
+\end{proof}
+
+We will repeatedly use the following consequence of (G). On a fixed projective surface whose resolution is of general type, distinct curves of bounded geometric genus cannot have unbounded degree in any fixed projective embedding. Indeed, after excluding the finitely many curves in the exceptional image, take strict transforms, using normalization first when necessary. The pullback of the hyperplane class has intersection bounded by a constant times intersection with a fixed ample class on the resolution. This proves the assertion also for singular models.
+
+
+
+
+\section{Endomorphisms preserving a pencil of lines}\label{sec:pencil}
+
+We work geometrically over \(\mathbf C\). Suppose, toward a contradiction, that there is a backward chain \(f(C_i)=C_{i-1}\) of pairwise distinct integral plane curves, of degrees \(m_i\to\infty\), with smooth projective normalizations \(E_i\) of genus at most one. Write \(u_i:E_i\to E_{i-1}\) for the induced map, \(e_i=\deg u_i\), and \(d\ge 2\) for the algebraic degree of \(f\). The projection formula gives
+\begin{equation}\label{eq:pencil-degree}
+ e_i m_{i-1}=d m_i,\qquad 1\le e_i\le d^2.
+\end{equation}
+These hypotheses remain valid after taking every \(N\)-th curve and replacing \(f\) by \(f^N\), for any \(N\ge 1\). A finite initial segment may also be discarded.
+
+\subsection{The pencil and its marked section}
+
+Suppose \(f\) preserves the pencil with center \(o=[0:0:1]\). In these coordinates
+\begin{equation}\label{eq:pencil-form}
+ f=[P(x,y):Q(x,y):R(x,y,z)],
+ \qquad g=[P:Q]:\mathbf P^1\longrightarrow\mathbf P^1,
+\end{equation}
+where the three forms have degree \(d\), \(P,Q\) have no common zero on \(\mathbf P^1\), and the coefficient of \(z^d\) in \(R\) is nonzero. To see this, let \(g=[P:Q]\) be given first by coprime forms of the same degree. Equivariance forces the first two coordinates of \(f\) to be a common homogeneous factor times \(P,Q\). A positive-degree common factor would define a curve meeting the zero set of the third coordinate and would give a base point of \(f\). Thus the common factor is constant, and the remaining assertions follow from the absence of base points. In particular, \(\deg g=d\) and \(f^{-1}(o)=\{o\}\).
+
+Blow up \(o\). The resulting surface is a \(\mathbf P^1\)-bundle over \(\mathbf P^1\), and its exceptional curve is a section, denoted \(I\). The lift of \(f\) is a morphism over \(g\). For example, near \(o\) in the chart \(z=1\) one can write \((x,y)=s(x_0(t),y_0(t))\), using a representative of the direction with one coordinate equal to one. The image direction is \(g(t)\), and the new radial coordinate is \(s^d\) times a unit, since \(P,Q\) have no common direction zero and \(R(0,0,1)\ne0\). This gives the lift at the exceptional section. Away from it the pencil projection is already regular. The map between the fibres has degree \(d\), and outside \(I\) it is polynomial in any local affine fibre coordinate. In the trivialization \(y=1\) over the rational function field, for instance, the fibre map is \(z\mapsto R(x,1,z)/Q(x,1)\).
+
+\begin{lemma}[A fully ramified marked section]\label{lem:pencil-marked}
+Suppose each \(E_i\) has a nonempty finite marked set \(S_i\), with \(\#S_i=O(m_i)\) and \(S_i=u_i^{-1}(S_{i-1})\). Suppose the marks come from an intersection with a smooth section of a pencil whose direction map on \(E_i\) has positive degree \(b_i\), with \(e_i b_{i-1}=d b_i\). Assume that near the marks the surface map, in a direction coordinate \(t\) and local defining coordinate \(s\) for the section, has the form
+\[
+ (t,s)\longmapsto \bigl(g(t),s^d V(t,s)\bigr),\qquad V\text{ a unit},\qquad \deg g=d.
+\]
+Then such an unbounded-degree chain cannot exist.
+\end{lemma}
+
+\begin{proof}
+The Riemann--Hurwitz formula, separating the ramification over the marked set, gives
+\[
+ 2g(E_i)-2+\#S_i\ \ge\ e_i\bigl(2g(E_{i-1})-2+\#S_{i-1}\bigr).
+\]
+For fixed \(i\), iterate this inequality over \(n\) further levels and divide by the composite degree \(d^n m_{i+n}/m_i\). The numerator on the left is \(O(m_{i+n})\), so \(2g(E_i)-2+\#S_i\le 0\). Therefore each \(E_i\) is rational and \(\#S_i\le 2\). The sizes do not decrease with \(i\); after discarding finitely many layers, the arrows give bijections on the marked sets. Each marked point is then the only preimage of its image, and its local degree is the full degree of the arrow.
+
+Choose one compatible marked point at each level, with direction \(t_i\). Let \(\alpha_i>0\) be the local degree of the direction map at this point. For the \(n\)-step arrow to level zero of degree \(q_n=d^n m_n/m_0\), comparing local degrees and then using \(\alpha_n\le b_n=q_n b_0/d^n\) gives
+\[
+ e_{t_n}(g^n)\alpha_n=q_n\alpha_0,\qquad
+ \frac{e_{t_n}(g^n)}{d^n}\ge\frac{\alpha_0}{b_0}>0.
+\]
+The ratio on the left is a product of the one-step ratios, whose values strictly below one are at most \((d-1)/d\). Hence all arrows along this marked path have local direction degree \(d\) after another finite initial segment. Relabel the chain. Using centered coordinates at the two marked points, the \(n\)-step surface map has its two coordinates equal to \(t^{d^n}\) and \(s^{d^n}\), each times a unit. Taking holomorphic \(d^n\)-th roots of these units yields new invertible source coordinates in which the two coordinates really are pure powers.
+
+Choose local parameters \(u,v\) on the source and target normalized curve branches so that \(v=u^{q_n}\). Denote the orders of the two target coordinates by \(a,c>0\). On the source branch the two new coordinates have the forms
+\[
+ u^{a q_n/d^n}A(u^{q_n}),\qquad
+ u^{c q_n/d^n}B(u^{q_n}),
+\]
+where \(A,B\) are units. These formulas follow by taking roots of the corresponding expansions on the target branch. Write \(q_n/d^n=m_n/m_0=r_n/s_n\) in lowest terms. Both displayed exponents, as well as \(q_n\), are integers divisible by \(r_n\). Thus both coordinate germs are invariant under multiplication of \(u\) by an \(r_n\)-th root of unity. The normalization parametrization of an irreducible plane branch is generically one-to-one, and invertible changes of ambient coordinates preserve that property. It follows that \(r_n=1\), so \(m_n\le m_0\), a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:pencil-homogeneous}
+For \(f=[P(x,y):Q(x,y):z^d]\) as in \eqref{eq:pencil-form}, no such chain exists, without the recent preprint inputs. For a general \(f\) as in \eqref{eq:pencil-form}, no curve in an unbounded-degree chain can pass through the center \(o\).
+\end{proposition}
+
+\begin{proof}
+In the homogeneous case, discard the line at infinity if it occurs. Take \(S_i\) to be the preimage on \(E_i\) of \(z=0\). The line is totally invariant, and the nonempty intersection gives \(\#S_i\le m_i\). For all sufficiently large \(i\) the direction map is nonconstant, since the curves in individual fibres are lines. Comparing degrees in the commutation identity gives \(e_i b_{i-1}=d b_i\), and the required local form holds near \(z=0\). Apply Lemma~\ref{lem:pencil-marked}.
+
+In the general case, if some \(C_i\) passes through \(o\), every later curve does, since its image is the preceding curve and \(o\) has only one preimage. On the blowup mark the preimages of \(I\) on the normalizations of the strict transforms. Their total number on \(E_i\) is at most \(m_i\), since each branch through \(o\) has positive multiplicity in the intersection with a general line through \(o\). The local form already established at \(I\) and the same direction-degree identity give the contradiction.
+\end{proof}
+
+It follows that in the remaining case all curves avoid \(o\). Their strict transforms avoid \(I\), and the maps \(a_i:E_i\to\mathbf P^1\) given by the direction have degree exactly \(m_i\), by intersecting with a general line through \(o\). They satisfy \(a_{i-1}u_i=g a_i\).
+
+\subsection{External geometric inputs}
+
+Here we use three precise assertions from He and Jian \cite[Theorem~4.1, \S4.4, and Lemma~5.2]{HJ}. The numbering refers to the version containing these statements under the indicated numbers. First, let \(R_0\) be a rational function of degree \(a\ge2\) in a coordinate on a generic projective line over an algebraically closed field of characteristic zero, and let \(\sigma\) be an automorphism of the coefficient field. Write
+\[
+ R_0^{[n]}=(\sigma^{n-1}R_0)\circ\cdots\circ(\sigma R_0)\circ R_0 .
+\]
+Either, at some fixed depth \(h\), every irreducible component of the first-collision relation
+\[
+ R_0^{[h]}(x)=R_0^{[h]}(y),\qquad R_0^{[h-1]}(x)\ne R_0^{[h-1]}(y)
+\]
+has geometric genus at least two, or there is a weight function \(\nu\), equal to one outside a finite set, such that
+\begin{equation}\label{eq:pencil-semilinear-weights}
+ \nu\bigl(\sigma^{-1}(R_0(z))\bigr)=e_{R_0}(z)\nu(z),
+ \qquad \nu(z)\in\mathbf Z_{\ge1}\cup\{\infty\}.
+\end{equation}
+Here \(e_{R_0}\) denotes local degree. The high-genus case is the only part of their stronger quantitative estimate required below. For a map over the function field of a smooth curve with a nonconstant base self-map, we use an automorphism of its algebraic closure extending pullback by the base map. Such an extension is onto because the base function field is finite over the image of pullback.
+
+Second, the weight classification in \cite[\S4.4]{HJ} identifies the constant case of \eqref{eq:pencil-semilinear-weights} with powers, signed Chebyshev maps, and Latt\`es maps. For a polynomial in the fibre coordinate, infinity is a fixed point of local degree \(a\), including for the semilinear operator, so its weight is infinite. The classification in this case says that a change of affine fibre coordinate over the algebraic closure, made on the target by applying \(\sigma\) to the source change, puts the map into a scalar multiple of \(z^a\) or a signed Chebyshev map. The weight sum in every case is
+\begin{equation}\label{eq:pencil-weight-sum}
+ \sum_{z}\bigl(1-1/\nu(z)\bigr)=2.
+\end{equation}
+It also follows by summing \eqref{eq:pencil-semilinear-weights} and using Riemann--Hurwitz.
+
+Finally, for a projective integral surface mapping dominantly to a smooth projective curve \(B\), suppose each component of the geometric generic fibre has normalized genus at least two. Set \(B^\circ=B\) when \(B\) is elliptic, or take \(B=\mathbf P^1\) and \(B^\circ=\mathbf G_m\). He and Jian's multisection bound \cite[Lemma~5.2]{HJ} bounds the degrees over \(B\) of the integral multisections with normalization \(L\) satisfying
+\begin{equation}\label{eq:pencil-log-low-genus}
+ 2g(L)-2+\#\bigl(L\to B\bigr)^{-1}(B\setminus B^\circ)\le0.
+\end{equation}
+We use these preprint assertions as hypotheses. In the constant-coefficient nonspecial case one may also use the first-collision theorem of Goel \cite[Theorem~D]{Goe}.
+
+\subsection{Reduction to a parabolic base}
+
+Suppose the base map \(g\) is not special. The first-collision assertion for \(g\) provides a depth \(h\) at which the components of the first-collision relation all have genus at least two. There are infinitely many \(i\) with \(m_i>m_{i-1}\), and for each of them \(e_i>d\). Over a general point of \(E_{i-1}\), at most \(d\) predecessors have any one direction, by the degree of the fibre map. Choose two predecessors with different directions and lift both a further \(h-1\) steps. Lemma~\ref{lem:tuples}, applied at fixed depth, gives a normalized pair curve of bounded genus. Its map to the two direction coordinates has image a component of the depth-\(h\) first-collision relation: the directions are distinct immediately before the final step at which they agree. The first projection from the pair curve to the direction line has degree at least \(m_{i+h-1}\). The finitely many first-collision components are fixed, and projection from each of them to the direction line has a fixed finite degree. Consequently the degree from the pair curve to its image tends to infinity as these \(i\) grow. This contradicts Riemann--Hurwitz. Thus \(g\) is special.
+
+Choose a base weight function for \(g\) as in \eqref{eq:pencil-semilinear-weights} with \(\sigma=1\). For a point \(P\in E_i\) put
+\[
+ \nu_i(P)=\frac{\nu(a_i(P))}{\gcd(\nu(a_i(P)),e_P(a_i))}
+\]
+when the numerator is finite, and put \(\nu_i(P)=\infty\) otherwise. We claim that
+\begin{equation}\label{eq:pencil-pulled-weights}
+ 2g(E_i)-2+\sum_{P\in E_i}(1-1/\nu_i(P))=0,\qquad
+ e_P(a_i)\mid\nu(a_i(P))\quad\text{if }\nu(a_i(P))<\infty.
+\end{equation}
+
+Fix \(i\) and write \(U:E_{i+n}\to E_i\) for the composite of degree \(q=d^n m_{i+n}/m_i\). Outside the \(O(m_{i+n})=O(q/d^n)\) points \(Q\) where \(\nu(a_{i+n}(Q))\ne1\), the local identity \(a_iU=g^na_{i+n}\) gives
+\[
+ e_Q(U)e_P(a_i)=e_{a_{i+n}(Q)}(g^n)e_Q(a_{i+n})
+               =\nu(a_i(P))e_Q(a_{i+n}),\qquad P=U(Q).
+\]
+In particular, if \(\nu_i(P)<\infty\), the local degree \(e_Q(U)\) is divisible by \(\nu_i(P)\). If \(\nu_i(P)=\infty\), every \(Q\) above \(P\) belongs to the exceptional set just counted. Thus
+\[
+ \#U^{-1}(P)\le q/\nu_i(P)+O(q/d^n).
+\]
+Sum the resulting lower bounds on ramification over the fixed finite set where \(\nu_i(P)\ne1\). Using \(g(E_{i+n})\le1\), Riemann--Hurwitz and \(n\to\infty\) give that the first left-hand side in \eqref{eq:pencil-pulled-weights} is nonpositive. But applying Riemann--Hurwitz to \(a_i\) and using \eqref{eq:pencil-weight-sum} expresses the same quantity as
+\[
+ \sum_{\nu(a_i(P))<\infty}
+ \frac{e_P(a_i)-\gcd(e_P(a_i),\nu(a_i(P)))}{\nu(a_i(P))}.
+\]
+All terms are nonnegative. Their vanishing gives both assertions of \eqref{eq:pencil-pulled-weights}.
+
+Take the standard cover \(\beta:B\to\mathbf P^1\) attached to the weight classification. For a Latt\`es map this is the finite cyclic quotient of an elliptic curve, with the corresponding affine isogeny \(g_B\) lifting \(g\). For a power it is the identity on \(\mathbf P^1\), and for a signed Chebyshev map it is \(t\mapsto(t+t^{-1})/2\) after a change of base coordinate. In the last two cases the open base is \(\mathbf G_m\), and the lift of \(g\) there is \(t\mapsto c t^{\pm d}\). In the elliptic case put \(B^\circ=B\). In all cases the lift has degree \(d\), and \(g_B^{-1}(B^\circ)=B^\circ\).
+
+Take the normalized base changes of the curves to \(B\). Over \(B^\circ\), each component projects \'{e}tale to \(B^\circ\). Indeed, if \(e=e_P(a_i)\) and \(f\) is the local degree of \(\beta\) at a point above \(a_i(P)\), the normalized base change has local degree \(e/\gcd(e,f)\) over \(B\). Here \(f=\nu(a_i(P))\), so that degree is one by \eqref{eq:pencil-pulled-weights}. A connected finite \'{e}tale cover of an elliptic curve is an isogeny up to translation, and one of \(\mathbf G_m\) is a power cover up to coordinate choice. Both are Galois. Choose compatible components \(L_i\) of the normalized base changes. This is possible by taking images from any finite depth and using finite branching. Let \(b_i=\deg(L_i\to B)\). Then
+\begin{equation}\label{eq:pencil-horizontal-bound}
+ \frac{m_i}{\deg\beta}\le b_i\le m_i,
+\end{equation}
+by comparing degrees in the square with \(E_i\) and the original direction line. In particular \(b_i\to\infty\). The maps \(L_i\to L_{i-1}\) have degree \(d b_i/b_{i-1}\). The pullback pencil still has a marked section at infinity, which the lifted curves avoid.
+
+\subsection{Collisions in one fibre}
+
+Apply the semilinear collision assertion to the generic fibre map of the lifted pencil over \(B\). Suppose all first-collision components at some depth \(h\) have normalized genus at least two. In the projective fibre square over \(B\), take the closure of pairs of fibre points that first coincide after \(h\) steps. The finitely many components dominant over \(B\) are projective integral surfaces, and each component of their geometric generic fibres has normalized genus at least two, by the choice of \(h\).
+
+Suppose two points of \(L_i\) over a general common base value first coincide after \(h\) steps. In the fibre square of \(L_i\) over \(B^\circ\), this pairing lies on the graph of a deck transformation: the cover of \(B^\circ\) is connected and Galois. Its closure has normalization \(L_i\), as its first projection is an isomorphism on the graph. The image in the collision surface still has normalization \(L_i\), since the first coordinate recovers the generic point of the lifted integral curve. This image is therefore a multisection of degree \(b_i\). Its normalization satisfies \eqref{eq:pencil-log-low-genus}, being either an elliptic cover or a power cover of the open multiplicative group, completed by two points. Since \(b_i\to\infty\), the multisection bound excludes all such pairs at sufficiently high levels.
+
+Choose \(j\) so far out that this exclusion holds at every \(i\ge j\). For \(i>j\), a general point of \(L_j\) has \(d^{i-j}b_i/b_j\) predecessors in \(L_i\), in at most \(d^{i-j}\) groups of equal base value. Each group has merged in at most \(h-1\) steps: otherwise the last \(h\) steps before a pair's first coincidence yield an excluded pair at a level at least \(j\). This argument is at general points; for any fixed \(i,j\) the finitely many loci where the chosen maps fail the generic conditions can be removed. As the degree on an individual fibre is \(d\), each group has at most \(d^{h-1}\) elements. It follows that \(b_i\le d^{h-1}b_j\), contradicting \eqref{eq:pencil-horizontal-bound}.
+
+\subsection{The two special polynomial fibre maps}
+
+The remaining alternative gives a semilinear power or signed Chebyshev model for the fibre polynomial. Scale the three forms in \eqref{eq:pencil-form} by a common constant so that \(R\) is monic in \(z\). A projective coordinate change \(z\mapsto z+\ell(x,y)\) centers \(R\), making its \(z^{d-1}\) coefficient zero: its initial coefficient is a linear form, and the translation at the target only changes the constant term in \(z\).
+
+The source affine change in the semilinear classification has the form \(z=cw+b\), with \(c\ne0\). The coefficient of \(w^{d-1}\) in \(R(x,y,cw+b)\) is \(dc^{d-1}b\), while neither a power nor a Chebyshev model, followed by a target affine change, has a \(w^{d-1}\) term. Hence \(b=0\), and the corresponding target translation under \(\sigma\) is zero as well. In the power case comparison with the monic polynomial now gives \(R=z^d\). This is excluded by Proposition~\ref{prop:pencil-homogeneous}.
+
+Normalize \(T_d\) by \(T_d((v+v^{-1})/2)=(v^d+v^{-d})/2\). Its coefficients at \(w^d\) and \(w^{d-2}\) are \(2^{d-1}\) and \(-d2^{d-3}\), also for \(d=2\), by the recurrence \(T_{n+1}=2wT_n-T_{n-1}\), \(T_0=1,T_1=w\). In the Chebyshev case, with \(t_0=x/y\) pulled back to the new base, the semilinear identity reads
+\[
+ \frac{R(t_0,1,cw)}{Q(t_0,1)}
+  =\epsilon\,\sigma(c)T_d(w),\qquad \epsilon\in\{1,-1\},
+ \qquad \sigma(t_0)=P(t_0,1)/Q(t_0,1).
+\]
+Let \(r_2(x,y)\) be the coefficient of \(z^{d-2}\) in \(R\) and put \(A(x,y)=-4r_2(x,y)/d\). Comparing the two indicated coefficients gives \(c^2=A(t_0,1)\ne0\). Squaring the leading coefficient identity and using \(\sigma(c)^2=A(\sigma(t_0),1)\) gives, upon homogenizing,
+\begin{equation}\label{eq:pencil-form-A}
+ A(P,Q)=2^{2-2d}A(x,y)^d.
+\end{equation}
+The identity has descended to the original base, even if \(c\) was first defined over an extension.
+
+The nonempty finite zero set of the quadratic \(A\) is totally invariant for \(g\). On an elliptic base its preimage under \(\beta\) would be a nonempty finite totally invariant set for an \'{e}tale isogeny of degree \(d>1\), which is impossible by counting preimages. The same argument shows that on either multiplicative base its preimage avoids the open torus. We are therefore in the multiplicative case, and may choose a Laurent polynomial representative \((x(t),y(t))\) of \(\beta(t)\) with no common zero on the open base. Before a projective linear change of base coordinates, take \((t,1)\) or \(((t+t^{-1})/2,1)\). Then \(A(x(t),y(t))\) is a Laurent unit, since it has no zero on \(\mathbf G_m\). If necessary make the further base change \(t\mapsto t^2\) so that it has a Laurent unit square root \(c(t)\). The base dynamics lifts again to a constant times a signed power, and the finite \'{e}tale covers of the open base remain of the same kind after normalized base change. Choosing compatible components as before leaves their degrees \(b_i\) tending to infinity, by the degree comparison in \eqref{eq:pencil-horizontal-bound}.
+
+Write \(t'\) for the image of \(t\) under the lifted base map. The two Laurent polynomial pairs \((P(x(t),y(t)),Q(x(t),y(t)))\) and \((x(t'),y(t'))\) represent the same base point and each generates the unit ideal. They differ therefore by a Laurent unit \(\kappa(t)\), and the affine fibre coordinate \(z\) updates to \(R(x(t),y(t),z)/\kappa(t)\). After rescaling by \(w=z/c(t)\), the update is \(w'\!=\epsilon T_d(w)\) for a constant sign. This follows from the preceding semilinear identity, since the two choices of each affine scaling are the two square roots of the corresponding value of \(A\); the transition to the displayed Laurent representatives changes both the fibre coordinate and its scale by the same homogeneous factor. The new sign is constant on the integral base. The lifted curves avoid the section at infinity, so \(w\) is regular on each over the open base.
+
+Choose rational parameters \(s_i\) on the lifted normalizations \(L_i\) such that \(t=s_i^{b_i}\). Let \(w_i=w_i(s_i)\) be the function induced by \(w\). The two functions \(s_i^{b_i},w_i\) generate the function field of \(L_i\) because they are the two coordinates of the lifted curve in the trivialized pencil. In particular \(w_i\) cannot be constant once \(b_i>1\). Write \(k_i=\deg(L_i\to L_{i-1})\). Each arrow preserves the open multiplicative groups with full inverse image, so is \(s_i\mapsto c_i s_i^{\pm k_i}\) on them. Comparing the two composite degrees yields
+\begin{equation}\label{eq:pencil-cheb-degree}
+ k_i b_{i-1}=d b_i,\qquad k_i\deg(w_{i-1})=d\deg(w_i).
+\end{equation}
+Thus \(\deg(w_i)/b_i\) is a fixed positive rational number.
+
+Apply the argument leading to \eqref{eq:pencil-pulled-weights} with \(w_i\) in place of \(a_i\); the required degree growth is supplied by \eqref{eq:pencil-cheb-degree}. For signed Chebyshev the weights are \(2\) at \(1,-1\), and \(\infty\) at infinity. Since \(L_i\) is rational, the weight equality says that the number of odd-order zeros of \(w_i^2-1\) plus the number of distinct poles of \(w_i\) is two. Now
+\[
+ T_d(w)^2-1=(w^2-1)U_{d-1}(w)^2,\qquad
+ U_{d-1}((v+v^{-1})/2)=\frac{v^d-v^{-d}}{v-v^{-1}}.
+\]
+An open odd-order zero of \(w_i^2-1\) would therefore have only odd-order zeros above it on \(L_{i+n}\), by \'{e}taleness of the arrows on the open groups. There would be \(d^n b_{i+n}/b_i\) such zeros, tending to infinity. Thus every odd-order zero is on the boundary.
+
+Substituting \(s_i=v^2\), the rational function \(w_i(v^2)^2-1\) has even order everywhere on \(\mathbf P^1\), so it is a square in \(\mathbf C(v)\). It follows that \(w_i(v^2)=(\eta_i+\eta_i^{-1})/2\) for some nonzero rational function \(\eta_i\). Neither a zero nor a pole of \(\eta_i\) can lie on \(\mathbf G_m\), where \(w_i(v^2)\) is regular. Hence \(\eta_i=\gamma_i v^{q_i}\) with \(q_i\ne0\). Taking degrees in the Chebyshev parametrization gives \(|q_i|=\deg(w_i)\). Both \(v^{2b_i}\) and \(w_i(v^2)\) are invariant under the roots of unity of order \(\gcd(2b_i,|q_i|)\), but they generate \(\mathbf C(v^2)\). Thus that order is at most two. If \(|q_i|/b_i=p/q\) in lowest terms, the degree ratio is fixed and we can write \(b_i=q n_i,\ |q_i|=p n_i\) for integers \(n_i>0\). The greatest common divisor is at least \(n_i\), so the \(b_i\) are bounded. This is the final contradiction.
+
+\begin{theorem}\label{thm:pencil-endomorphism}
+Under the first-collision, weight-classification, and multisection inputs stated above, the plane uniform return-time assertion holds if some positive iterate preserves a pencil of lines. The same conclusion holds if some positive iterate preserves a rational pencil with geometrically integral general member.
+\end{theorem}
+
+\begin{proof}
+The first statement follows from the exclusion of the unbounded-degree backward chain. For the second, a preserved rational pencil gives a preserved foliation. The projective-plane foliation classification \cite[Theorem~C]{FP} gives, in suitable coordinates, either the line-pencil form, a coordinate power map up to a coordinate permutation, or a binomial-pencil form whose first two coordinates are \(x^d,y^d\), possibly exchanged. Each form preserves a pencil of lines after an iterate. The geometric argument over \(\mathbf C\) applies to a chain arising over any number field via a complex embedding.
+\end{proof}
+
+\subsection{The wandering critical divisor reduction}\label{subsec:pencil-wandering}
+
+Use two further geometric inputs. First is the ordered-predecessor dichotomy \cite[Proposition~8.1]{HJ}. In the plane, let \(s=d+1\), and let \(Y_n\) be the reduced closure in \((\mathbf P^2)^s\) of the tuples
+\[
+ f^n(x_1)=\cdots=f^n(x_s),\qquad
+ f^{n-1}(x_a)\ne f^{n-1}(x_b)\quad(a\ne b).
+\]
+If a critical curve has pairwise distinct forward images, then either a positive iterate preserves a rational pencil with geometrically integral general member, or every two-dimensional component of \(Y_n\) is of general type for all sufficiently large \(n\). Second is the bound \cite[Lemma~1.2(G)]{HJ}: on a fixed smooth projective surface of general type, integral curves of bounded geometric genus have bounded degree with respect to a fixed ample class. We use the geometric dichotomy without its single-orbit consequence.
+
+If a wandering critical curve exists and no positive iterate preserves such a pencil, fix \(n\) in the general-type case of the dichotomy. For infinitely many \(i\) we have \(m_i>m_{i-1}\), hence \(e_i\ge d+1\). Choose \(s\) distinct predecessors over a general point of \(E_{i-1}\) and lift each another \(n-1\) steps. The fixed-depth tuple lemma (Lemma~\ref{lem:tuples}) gives a curve of bounded normalized genus whose image lies in \(Y_n\) and projects onto \(C_{i+n-1}\) in each coordinate. The penultimate points remain distinct in the plane at the generic point because normalization is generically one-to-one. The degrees \(m_{i+n-1}\) tend to infinity.
+
+Discard those image curves contained in the lower-dimensional components or in the exceptional images of fixed resolutions of the two-dimensional components. Such loci can contribute only finitely many first projection curves. Each remaining image curve has a strict transform on a fixed smooth projective surface of general type. The strict transform has bounded normalized genus by Riemann--Hurwitz, since its function field embeds into that of the tuple curve. The degree bound therefore bounds its ample degree, and it also bounds its intersection with the pullback of a plane line under the first projection: a sufficiently large multiple of the fixed ample class minus that pullback is ample. The projection formula then bounds the degree of the first projection image, contradicting \(m_{i+n-1}\to\infty\).
+
+Consequently, under the stated external inputs, any map admitting an unbounded-degree backward chain of the indicated kind is postcritically finite, and no positive iterate preserves a rational pencil with geometrically integral general member. Indeed, a critical curve either has a repeated forward image, and therefore finite curve orbit, or has pairwise distinct forward images, which have just been excluded. There are finitely many critical curves.
+
+
+\section{Finite covers and invariant webs}\label{sec:web}
+In this section we work over $\mathbf C$. A $k$-web specifies at a general point an unordered set of $k$ distinct tangent directions varying algebraically. Invariance means that the derivative takes this set bijectively onto the corresponding set at the image wherever both are general. It suffices to treat an invariant web for an iterate, by \eqref{eq:degrees}.
+
+\subsection{A bound for the cost of a fixed finite cover}
+Suppose $\pi:X\to\mathbf P^2$ is a finite surjection of degree $N$ from a normal projective surface and $\pi F=f\pi$. Write $L=\pi^*\mathcal O(1)$. Choose compatible components $D_i$ above $C_i$, so $F(D_i)=D_{i-1}$. Such choices exist to arbitrarily large depth by taking images of a component at the last level, and hence indefinitely by finite branching. Put $M_i=L\cdot D_i$ and let $\widetilde D_i$ denote the normalization. Then
+\begin{equation}\label{eq:cover}
+ m_i\le M_i\le N m_i,\qquad
+ \deg(\widetilde D_i\to\widetilde D_0)=d^i M_i/M_0,\qquad
+ 2g(\widetilde D_i)-2=O(M_i).
+\end{equation}
+For the inequalities we discard finitely many curves contained in a fixed divisor $B_\pi$ containing the non-\'etale image. The degree over $E_i$ is at most $N$ and the projection formula gives the degree identities. After normalizing, ramification over $E_i$ can occur only above $B_\pi$, by \'etale base change on its complement. At most $m_i\deg B_\pi$ points of $E_i$ lie above this divisor, each contributing at most $N$ to the ramification degree. This proves \eqref{eq:cover}. No rationality or genus assumption is made on the lifted curves.
+
+\begin{proposition}\label{prop:abelian}
+The standing chain cannot exist if an iterate admits a finite equivariant cover by an abelian surface.
+\end{proposition}
+\begin{proof}
+Use the iterate as $f$ and write $X=A$ and $F(a)=Ua+b$ with $U$ an isogeny, also denoting its differential by $U$. The translation-invariant positive Hermitian form $H$ representing $c_1(L)$ satisfies $U^*H=dH$ by uniqueness of the invariant representative. We first show that a power of $U$ is scalar. The cover need not be Galois.
+
+The components $W$ of $A\times_{\mathbf P^2} A$ are surfaces finite and surjective over both factors, since $\pi$ is finite flat and generically \'etale. They are preperiodic under $F\times F$. Each is a translate of an abelian subvariety. To see this first take a periodic component and an iterate $G$ fixing it. On its smooth locus translate tangent planes to the origin. The resulting rational Gauss map to a Grassmannian intertwines $G$ and the projective linear action of its differential in Pl\"ucker coordinates. On the normalization, remove all fixed divisorial components of the corresponding linear system. If the Gauss map is nonconstant a general member gives a nonzero effective Weil divisor $D$ with $G^*D\sim D$. Indeed $G$ lifts to a finite morphism of the normalization, so no divisor maps into the remaining base locus of codimension at least two. For the induced ample class $L_W$ from the product we have $G^*L_W=b' L_W$ numerically, $b'>1$, and $\deg G|_W=(b')^2$. The projection formula gives
+\[
+ (G^*D\cdot L_W)=b'(D\cdot L_W),
+\]
+a contradiction. A constant tangent plane gives two independent constant vector fields tangent to the smooth locus. Their local translations preserve the germ at a general point and hence the irreducible variety. The connected translation stabilizer thus has dimension at least two and its coset is $W$. Inverse images of cosets under an affine isogeny are finite unions of cosets, proving the assertion for all components.
+
+The tangent plane of each $W$ is the graph of an invertible matrix $M_W$. These matrices form a finite set stable under $M\mapsto UMU^{-1}$, which acts injectively. Thus $U^r$ centralizes all $M_W$ for some $r>0$. On each coset the two projections $p_1,p_2$ pull $H$ back to the same invariant form, since their composites with $\pi$ agree. Consequently $M_W^*H=H$. If $U^r$ is not scalar, it is a multiple of a unitary matrix with two distinct eigenvalues. Projecting orthogonally onto one eigenline defines a rank-one semipositive Hermitian form $H'$ preserved by all $M_W$. On real $(1,1)$-cohomology, composition of finite correspondences gives
+\[
+ \pi^*\pi_* H'=\sum_W(p_1)_*p_2^* H'
+             =\sum_W(p_1)_*p_1^* H'=N H'.
+\]
+All multiplicities are one by generic \'etaleness. The left side belongs to the line spanned by $H$, impossible for a nonzero rank-one invariant form. This proves scalarity after iteration.
+
+Pass to that iterate and use \eqref{eq:cover}. The arrows on normalizations are \'etale, since an affine isogeny is locally biholomorphic and takes a local branch isomorphically to its image branch. Thus
+\[
+ 2g(\widetilde D_i)-2=(d^i M_i/M_0)(2g(\widetilde D_0)-2).
+\]
+There are no rational curves in $A$, and the linear bound in \eqref{eq:cover} excludes genus greater than one. Each $D_i$ is therefore a translate of an elliptic subgroup by rigidity of maps from elliptic curves. The scalar differential fixes every such subgroup. All $D_i$ are translates of the same subgroup and have constant degree, contradicting $M_i\to\infty$.
+\end{proof}
+
+\subsection{Toric covers}
+Suppose $X$ is a normal projective toric surface and $F$ is the scalar power map $[d]$ on its dense torus. This map extends to every toric compactification associated to a fan. Add the image of the boundary to $B_\pi$ and let $S_i'$ be the set of boundary points on $\widetilde D_i$. The same intersection estimate gives $\#S_i'=O(M_i)$. The boundary is totally invariant, and off it the arrows are \'etale on branches. Hence logarithmic Riemann--Hurwitz gives
+\[
+ 2g(\widetilde D_i)-2+\#S_i'
+ =\frac{d^i M_i}{M_0}\big(2g(\widetilde D_0)-2+\#S_0'\big).
+\]
+A nonconstant torus coordinate has both a zero and a pole among the markings. The quantity in parentheses is nonnegative, and the linear upper bound forces it to vanish. Thus every normalization is rational with precisely two marks. Put them at $0,\infty$. The coordinates are $c_it^{v_i},c'_it^{w_i}$ with a primitive nonzero integer vector $(v_i,w_i)$, since they generate the function field. Arrows on the parameter lines are constants times signed powers. Comparing exponents shows that the primitive vectors agree up to sign. All curves are closures of translates of one subtorus, of constant degree since the connected torus acts trivially on numerical classes. This again contradicts \eqref{eq:cover}.
+
+\subsection{Split maps and a fibre-square estimate}
+We give a common argument for a finite quotient of $\mathbf P^1\times\mathbf P^1$ by which a split map $(g,h)$ descends, and for a polynomial quotient occurring in the classification below. In the first case $L=\mathcal O(a,b)$ with $a,b>0$, so both factors have degree $d$. Let $Z_i=D_i$ in the product. In the second case the equivariant finite cover of planes has the form
+\[
+ \pi[X:Y:Z]=[(X+Y)^2:(X-Y)^2:Z^2],\qquad
+ F[X:Y:Z]=[H(X,Z):H(Y,Z):Z^d],
+\]
+where $H(X,Z)=Z^dh(X/Z)$ and $h$ is a degree $d$ polynomial. Both maps are everywhere defined, as seen on $Z=0$ from their leading forms. Here $Z_i$ denotes the closure in the product of the affine part of $D_i$ and $g=h$. Their normalizations are unchanged. In both cases $(g,h)(Z_i)=Z_{i-1}$.
+
+Let $a_i,b_i$ be the two projection degrees of $Z_i$, allowing zero for a constant coordinate. In the first case $M_i=aa_i+bb_i$. In the second,
+\[
+ m_i\le 2(a_i+b_i)
+\]
+by bounding the common pole divisor of $1,(x+y)^2,(x-y)^2$ by $2((x)_\infty+(y)_\infty)$ on the normalization. A fibre has $a_i+b_i=1$, so on a tail both degrees are positive. If $r_i$ is the degree of the lifted arrow, then $r_i a_{i-1}=d a_i$ and $r_i b_{i-1}=d b_i$. Thus $a_i/b_i$ is fixed, both tend to infinity and the total ramification degrees $R_x,R_y$ of the projections satisfy
+\[
+ R_x=2g(\widetilde Z_i)-2+2a_i=O(a_i),\qquad
+ R_y=2g(\widetilde Z_i)-2+2b_i=O(b_i)
+\]
+by \eqref{eq:cover}.
+
+Suppose $g$ is nonspecial, i.e.\ not conjugate to a power map with signed exponent, a signed Chebyshev map or a Latt\`es map. By (D), for every $A>0$ there is $k$ such that for $j>k$ every component $Q$ of the closure of
+\[
+ \{(x,x'):g^j(x)=g^j(x'),\ g^{j-1}(x)\ne g^{j-1}(x')\}
+\]
+satisfies $2g(\widetilde Q)-2\ge A\deg(Q\to\mathbf P^1_x)$. We spell out how to apply this with only linear control of the genus upstairs, following the fibre-square method of \cite[\S7]{Goe}.
+
+Fix $i$ and abbreviate $a_i,b_i$ by $a',b'$. Normalize the fibre square of $\widetilde Z_i$ over the $y$-line. In a general $y$-fibre, group the $b'$ points by their images on $\widetilde Z_0$. There are at most $q=b_0$ classes since the second image coordinate is $h^i(y)$. At least $(b')^2/q$ ordered pairs are in the same class by Cauchy--Schwarz. Equality of the two images selects entire components. Their total degree over the $x$-line of the first point is at least $a'b'/q$, by comparing degrees over $x$ and $y$ through the first copy of $\widetilde Z_i$.
+
+The ramification degree over $x$ of the entire normalized square is at most $b'(R_x+R_y)\le C a'b'$ with $C$ independent of $i$. Indeed, for a pair of local indices $e,e'$ over $y$, normalization of $u^e=v^{e'}$ contributes $e'-\gcd(e,e')\le e(e'-1)$ to ramification over the first copy. Summing gives at most $b'R_y$, and composition adds $b'R_x$. All selected components satisfy $g^i(x)=g^i(x')$. Those satisfying $g^k(x)=g^k(x')$ have total degree over $x$ at most $a'd^k$, since for general $x$ there are at most $a'$ choices for the first point and at most $d^k$ choices of $x'$ with $y$ already fixed. All remaining components dominate first-collision curves of depth greater than $k$. By Riemann--Hurwitz their ramification over $x$ is at least $A$ times their degree over $x$. Taking $A>2qC$ gives
+\[
+ A(a'b'/q-a'd^k)\le C a'b',\qquad b'\le 2qd^k,
+\]
+a contradiction. The same proof works if the second factor is nonspecial.
+
+If both factors are special, lift each by the standard finite quotient from an elliptic curve or a projective line with a power map on $\mathbf G_m$. For two elliptic factors Proposition~\ref{prop:abelian} applies. In the polynomial case an elliptic quotient cannot occur because a polynomial has a totally invariant point whereas a Latt\`es map has none. In all remaining cases take compatible components after this additional product cover. The sum $T_i$ of their projection degrees is comparable with $a_i+b_i$ by multiplicativity of degrees and bounded covering degree. Their ratio is constant by the split arrows. The extra cover branches only over fixed fibres, so both genus and the number of points over the multiplicative boundary are $O(T_i)$ by Riemann--Hurwitz. On the open product the map is \'etale, the boundary is totally invariant and the degree to level zero is $d^i T_i/T_0$. The logarithmic calculation above yields rational curves with two markings. Such a curve cannot dominate an elliptic factor. For two multiplicative factors the absolute ratio of the entries of the primitive exponent vector is fixed by the projection degrees, so the entries are bounded, again impossible.
+
+\subsection{Applying the web classification}
+\begin{proposition}\label{prop:web}
+No positive iterate of $f$ admits an invariant web in the presence of the standing chain.
+\end{proposition}
+\begin{proof}
+For one direction, the classification of Favre and Pereira \cite[Theorem C]{FP} gives in cases (1), (4) and (5) a preserved pencil of lines, dealt with in Section~\ref{sec:pencil}. In cases (2) and (3) an iterate is a coordinate power map. The toric argument applies with the identity cover.
+
+For at least three directions, \cite[Theorem C]{FPweb} gives, after iteration, a finite quotient of a two-dimensional complex torus with scalar endomorphism when there is no totally invariant curve, and a toric quotient with a scalar power map on the dense torus otherwise. In the former case the torus is projective by pullback of the hyperplane bundle. In the latter the identity of morphisms extends from the dense open set. These cases have both been excluded.
+
+If a second distinct invariant two-web exists, the union of the two sets of general directions, with repetitions removed, gives an invariant web of order at least three. Having already excluded invariant foliations, we may therefore use \cite[Theorem E]{FPweb} for a unique two-web. Case (i) preserves or interchanges two pencils of lines and cases (iii) and (iv) preserve a pencil of lines. Take the square if necessary. Case (ii) is a symmetric square, admitting the finite product cover. In case (vi) the finite quotient of \cite[Lemma 7.7]{FPweb} is given in coordinates $[a:b],[c:e]$ by
+\[
+ [a^2c^2+b^2e^2:a^2e^2+b^2c^2:abce].
+\]
+The three entries have no common zero, as is seen by putting any of $a,b,c,e$ equal to zero. The pullback $\mathcal O(2,2)$ is ample, so the quotient is finite. Finally \cite[Lemma 7.6]{FPweb} gives the affine polynomial quotient in case (v). Its extension between planes and the subsequent use of the product compactification were treated separately above. This exhausts the list.
+\end{proof}
+
+By the wandering critical component alternative of Section~\ref{sec:pencil} and Proposition~\ref{prop:web}, the remaining map is postcritically finite (PCF). Indeed an invariant rational fibration would give an invariant one-web by taking tangent directions to the general fibres. Write
+\[
+ B=\left(\bigcup_{a\ge1} f^a(\operatorname{Crit} f)\right)_{\mathrm{red}} .
+\]
+This is a fixed divisor with $f(B)\subseteq B$. After discarding finitely many terms, no $C_i$ is contained in $B$. Throughout the rest of the proof these conclusions are in force.
+
+
+\section{Backward families of plane curves and bases of high genus}\label{sec:highbase}
+
+Let \(f:\mathbf P^2\to\mathbf P^2\) be a postcritically finite endomorphism
+of algebraic degree \(d\geq 2\) over a number field \(K\).
+Write \(B\) for the reduced union of the positive images of its critical
+curves. We work over \(\mathbf C\) in the geometric arguments and retain
+the arithmetic hypothesis on the chain:
+\[
+ \nu_i:E_i\longrightarrow C_i\subset\mathbf P^2,\qquad
+ f\nu_i=\nu_{i-1}u_i,\qquad m_i=\deg C_i\longrightarrow\infty .
+\]
+Here the \(C_i\) are pairwise distinct geometrically integral curves,
+the \(\nu_i\) are their normalizations, \(g(E_i)\leq 1\), and the curves
+and arrows are defined over \(K\). We have
+\(\deg u_i=d m_i/m_{i-1}\leq d^2\). Passing to an iterate always entails
+taking an arithmetic subsequence of the chain.
+
+\begin{theorem}\label{thm:hb-exclusion}
+Assume the genus bound \({\rm (G)}\) of \cite[Lemma 1.2]{HJ} and the
+absence of an invariant algebraic web for any positive iterate of \(f\),
+as in Section~\ref{sec:web}. There do not exist a smooth integral
+projective surface \(X\), dominant rational maps
+\[
+ \pi:X\dashrightarrow\mathbf P^2,\qquad q:X\dashrightarrow T
+\]
+with \(T\) a smooth projective curve of genus at least two, and integral
+curves \(W_n\subset X\) of bounded geometric genus with
+\(\overline{\pi(W_n)}=C_{i_n}\) for a strictly increasing sequence \(i_n\).
+\end{theorem}
+
+There is no bound required on the gaps \(i_{n+1}-i_n\). In particular
+the assertion applies to a fixed component of a space of ordered tuples
+occurring infinitely often at depth \(l\). Indeed, the composite map of
+normalizations at that depth has degree at most \(d^{2l}\) and at most
+\(2d^{2l}\) branch values by Riemann--Hurwitz. A fixed fibre product
+or the cover ordering a whole general fibre has bounded degree and can
+branch only above these values. Its components have bounded geometric
+genus. Taking images and then strict transforms on a resolution preserves
+such a bound. The finitely many exceptional curves of a fixed model are
+irrelevant once the plane degrees tend to infinity.
+
+We first prove the theorem assuming that no iterate has a totally
+invariant curve. We then exclude totally invariant curves by a local
+argument requiring neither \({\rm (G)}\) nor a base of high genus.
+
+\subsection{Lifts of bounded degree over the parameter curve}
+
+Resolve both maps and take the Stein factorization of \(q\). The new
+base, still denoted by \(T\), has genus at least two. A general fibre is
+integral and its plane image is a curve. These images form a family
+\(\mathcal A_0\) of plane curves of fixed degree. Let \(A_0\) be the
+normalization of its closure in the projective space of plane equations.
+This identifies repeated members. The family is nonconstant because
+\(\pi\) is dominant. The parameter map \(T\dashrightarrow A_0\) extends
+to a finite morphism.
+
+Eventually every \(W_n\) dominates \(T\), since the degree of the image
+of a fibre component is bounded by the intersection of a fibre with
+\(\pi^*\mathcal O(1)\). Riemann--Hurwitz bounds the degrees from the
+normalizations of the \(W_n\) to \(T\), hence also to \(A_0\).
+
+\begin{lemma}\label{lem:hb-intersection}
+Let two fixed families of plane curves be given by morphisms from
+projective parameter curves to spaces of plane equations. Let \(V\) be
+a smooth projective curve with maps of bounded degree to the two
+parameter curves. Suppose that the two members over a general point
+of \(V\) have no common component and both contain the value of a
+morphism \(x:V\to\mathbf P^2\). Then \(\deg x^*\mathcal O(1)\) is bounded
+in terms of the families and the two degree bounds.
+\end{lemma}
+
+\begin{proof}
+On \(V\times\mathbf P^2\) the equations cut out divisors of classes
+\(s_1H+L_1\) and \(s_2H+L_2\), with \(H\) the plane hyperplane class,
+\(s_j\) fixed and \(L_j\) pulled back from line bundles of bounded
+degree on \(V\). There is no common horizontal component by hypothesis,
+and no whole vertical fibre is cut out by a nonzero plane equation.
+The effective intersection contains the graph of \(x\). Intersecting
+with the nef class \(H\) gives
+\[
+ \deg x^*\mathcal O(1)\leq s_1\deg L_2+s_2\deg L_1 .
+\]
+\end{proof}
+
+Let \(V_n\) be the normalization of the image of \(W_n\) in the
+incidence surface in \(A_0\times\mathbf P^2\). Its degrees over \(A_0\)
+are bounded. Its degrees over \(E_{i_n}\) are bounded as well, since
+\(\pi\) is generically finite and the plane curves eventually avoid
+containment in any fixed proper closed subset. If the latter degree is
+greater than one, take the normalization of a component off the diagonal
+of \(V_n\times_{E_{i_n}}V_n\). Both projections have bounded degree.
+The two parameters are generically distinct, since the parameter and
+the plane point together determine a general point of \(V_n\).
+The corresponding general members are distinct integral curves.
+Lemma~\ref{lem:hb-intersection} bounds the plane degree on this component,
+which is at least \(m_{i_n}\). Thus eventually \(V_n\to E_{i_n}\) is an
+isomorphism. In particular \(E_{i_n}\) itself carries a nonconstant
+parameter map of bounded degree, and \(g(A_0)\leq 1\).
+
+\subsection{Pulling back the families}
+
+Write \(A_j\) for the normalized parameter curve of a family
+\(\mathcal A_j\), \(s_j\) for the degree of a general member, and \(k_j\)
+for the number of members through a general plane point. Let \(X_j\) be
+the normalization of the incidence surface, with projections
+\[
+  \pi_j:X_j\longrightarrow\mathbf P^2,\qquad
+  b_j:X_j\longrightarrow A_j .
+\]
+We use the closure of the incidence over the open set of integral
+members. A general fibre \(L_j\) of \(b_j\) is the normalization of a
+general member. It avoids the singularities of \(X_j\).
+
+We construct \(\mathcal A_{j+1}\) from components of inverse images
+under \(f\) of general members of \(\mathcal A_j\). Over the generic
+parameter there are only finitely many geometric components, defined
+over a finite extension of the parameter field. Taking their closures
+in the respective spaces of plane equations and normalizing gives
+finitely many possible families. Each has a finite map to \(A_j\):
+a general component determines its image under \(f\), hence the original
+parameter. Each family covers the plane, since its members vary and
+are integral.
+
+At each fixed depth \(j\) we retain an infinite subsequence for which
+the curves \(E_{i_n+j}\) have lifts to the incidence with parameter
+degree bounded in terms of \(j\). For the induction step, compose
+the previous parameter map with \(u_{i_n+j+1}\). Over the generic point
+of \(E_{i_n+j+1}\), choose a component of the indicated inverse image
+containing the given plane point. This can be done over an extension
+of bounded degree by the finite parameter covers just described.
+The degree to the new parameter curve is bounded by the degree to
+the old one after this extension. Retain one family occurring infinitely
+often. Taking the image in the product of parameter curve and plane
+and applying Lemma~\ref{lem:hb-intersection} to its fibre square as
+above descends the lift to \(E_{i_n+j+1}\) for all sufficiently large
+indices. In particular \(g(A_j)\leq 1\) at every depth. The subsequences
+may shrink with \(j\). We use only the infinitely many lifts at each
+fixed depth.
+
+\begin{lemma}\label{lem:hb-leaves}
+One has \(g(L_j)\leq 1\) for every \(j\).
+\end{lemma}
+
+\begin{proof}
+Otherwise take a fixed finite cover of \(A_j\) by a smooth curve of
+genus at least two, for example a double cover branched at sufficiently
+many points. The base change has geometrically integral generic fibre.
+On a resolution both the base and the general fibre have genus at
+least two. Subadditivity of Kodaira dimension for a fibration of a
+surface over a curve makes this a surface of general type. The lifts
+constructed above have bounded genus and bounded degree over \(A_j\).
+On further base change their normalizations still have bounded genus:
+the covering degrees are bounded and ramification can occur only
+over the inverse images of a fixed finite branch set, with bounded
+cardinality. Their plane images have unbounded degree. An ample
+degree bound on the fixed resolution would bound the plane degrees
+by comparison with the pullback of a line. This contradicts \({\rm (G)}\).
+\end{proof}
+
+The integers \(k_j\) are nonincreasing. Indeed, pairs of distinct
+general members with the same image under \(f\) vary in a family of
+dimension at most one, and the two members of each pair meet in a
+finite set. These intersections do not cover the plane. Thus the
+members through a general point inject into the members through its
+image. After discarding finitely many families we may assume \(k_j=k\).
+All these injections are now bijections.
+
+Consequently, for every \(l\geq 1\), the natural rational map from
+\(X_{j+l}\) to the fibre product
+\begin{equation}\label{eq:hb-full}
+ \mathbf P^2\times_{f^l,\,\mathbf P^2,\,\pi_j}X_j
+\end{equation}
+is birational onto the whole reduced fibre product. Indeed, the source
+plane point and the target member uniquely recover the source member
+over a general plane point. Every component of the fibre product
+dominates \(X_j\) by finite flatness of \(f^l\), and hence dominates
+the source plane. Thus no other component is missed. In particular
+all inverse components of a general target member occur in the source
+family. If \(\lambda\) is the degree of \(A_{j+l}\to A_j\) and \(e\)
+the degree between general normalized members, then
+\begin{equation}\label{eq:hb-degrees}
+  e=d^l s_{j+l}/s_j,\qquad \lambda e=d^{2l}.
+\end{equation}
+The first identity follows by intersecting with a line and the second
+by the degree of the base change in \eqref{eq:hb-full}.
+
+\subsection{Base points and Jacobian growth}
+
+For a generically finite morphism \(h\) of smooth surfaces denote its
+Jacobian divisor by \(R_h\). We claim that under the current assumption
+on totally invariant curves,
+\begin{equation}\label{eq:hb-jacobian}
+ \sup_{x\in\mathbf P^2}\operatorname{ord}_x R_{f^l}\leq C\rho^l
+ \quad(l\geq 1),\qquad 1\leq\rho<d .
+\end{equation}
+We detail the use of the exceptional sets in this claim. The estimate
+of Favre--Jonsson \cite{FJ}, in the form of \cite[Proposition 2.14]{LM},
+holds off the union of totally invariant curves and the second exceptional
+set \(\mathcal E_2\) of points of asymptotic attraction rate \(d\).
+This second set is finite and totally invariant. Suppose it is nonempty.
+Taking an iterate makes each of its points totally invariant. At any such
+point the local topological degree equals the global topological degree.
+By \cite[Theorem 4.2 and Corollary 4.5]{LM}, applied as in Step~3 of
+Section~4.3 there, a further iterate \(F\) of algebraic degree \(D\)
+admits an equivariant extraction
+\[
+ \tau:Y\to\mathbf P^2,\qquad g:Y\to Y,\qquad \tau g=F\tau
+\]
+over that point. The normal projective surface \(Y\) has a unique
+exceptional prime \(E\), which is \(\mathbf Q\)-Cartier, and \(g\) is
+finite with
+\[
+ g^*E=DE,\qquad g^*\tau^*H=D\tau^*H .
+\]
+Here \(H\) denotes a line class. In particular \(Y\) is
+\(\mathbf Q\)-factorial, by pushing a Weil divisor down to the smooth
+plane and comparing it with the pullback. The proof of
+\cite[Proposition 4.7]{LM} gives log canonicity of \((Y,E)\).
+It follows that \(Y\) is klt: it is smooth off \(E\), and removing \(E\)
+strictly increases the log discrepancy of every valuation centred in \(E\).
+
+The classes of \(\tau^*H,E\) span the two-dimensional space \(N^1(Y)\);
+\(g^*\) is scalar. The closed cone of curves has two boundary rays, one
+generated by \(E\). Write \(R\) for the other. If \(R\) is generated by a
+negative curve, that curve is unique since distinct prime curves have
+nonnegative intersection. By extremality and scalar pullback all components
+of its inverse image lie on this ray, so the curve is totally invariant.
+Its image in the plane is totally invariant as well, since \(\tau\)
+modifies only one totally invariant point.
+
+Otherwise \(Z\cdot R\geq 0\) for every effective divisor \(Z\). Indeed,
+if a prime \(Z\) had negative intersection with \(R\), it would have
+negative self-intersection and would span \(R\): all other prime curves
+pair nonnegatively with \(Z\), and one can separate the coefficient of
+\(Z\) in effective cycles approaching a generator of the extremal ray.
+The coefficients are bounded by intersecting with an ample divisor.
+Also \(E\cdot R>0\), since equality would make \(R\) the ray of
+\(\tau^*H\), a big class in the interior of the effective cone.
+The ramification formula gives
+\[
+ -(K_Y+E)\equiv\frac{R_g-(D-1)E}{D-1},
+\]
+and the divisor on the right is effective. Hence \(K_Y\cdot R<0\).
+The cone and contraction theorems for klt surfaces contract this ray.
+A birational contraction would give a negative curve. A contraction to a
+curve is preserved by \(g\), since \(g_*\) preserves the ray and the
+fibres are connected. It induces a rational pencil on \(\mathbf P^2\)
+preserved by \(F\), contrary to Section~\ref{sec:web}. This excludes
+\(\mathcal E_2\) and proves \eqref{eq:hb-jacobian}.
+
+\begin{lemma}\label{lem:hb-no-base}
+At every level after \(k_j\) has stabilized, the family has no common
+base point. In particular \(\pi_j\) is finite.
+\end{lemma}
+
+\begin{proof}
+Suppose that \(p\) is a common point at level \(j\). Fix \(l\geq 1\),
+put \(s=s_{j+l}\), resolve the incidence surface \(X_{j+l}\), and write
+\(\pi\) for its plane projection and \(L\) for a general fibre over
+\(A_{j+l}\). Every \(x\in f^{-l}(p)\) is a common point of the source
+family. Indeed each general target member has an inverse component
+through \(x\), and all such components occur by \eqref{eq:hb-full}.
+Infinitely many source parameters therefore give curves through \(x\).
+
+Let \(U\) be a prime curve dominating the parameter curve and contracted
+by \(\pi\) to such an \(x\). Its coefficient \(r_U\) in \(R_\pi\) is at
+least one. For any nonzero regular function germ \(a\) at \(x\),
+\begin{equation}\label{eq:hb-order}
+ \operatorname{ord}_U(\pi^*a)\leq (r_U+1)\operatorname{ord}_x a .
+\end{equation}
+For positive multiplicity choose local coordinates \(z,w\) so that
+\(a_z\) has multiplicity exactly one less. The identity
+\[
+ d(\pi^*a)\wedge d(\pi^*w)=(\pi^*a_z)\pi^*(dz\wedge dw)
+\]
+gives \(\operatorname{ord}_U(\pi^*a)-1\leq
+\operatorname{ord}_U(\pi^*a_z)+r_U\), proving \eqref{eq:hb-order} by
+induction from the case of a unit.
+
+Let \(a_1,a_2\) be the pullbacks by \(f^l\) of regular parameters at
+\(p\). Taking the exterior product of their differentials gives
+\[
+ \min_i\operatorname{ord}_x a_i\leq 1+\operatorname{ord}_x R_{f^l}.
+\]
+On restricting to a general \(L\), all contributions over the finitely
+many \(x\) come from the horizontal contracted curves \(U\). Indeed,
+a general fibre misses vertical components, isolated points, intersections
+of the finitely many divisors involved, and the exceptional points at
+which restriction raises a vanishing order. It meets each \(U\)
+transversally. On the other hand, the map of \(L\) to the normalized
+target member has degree \(e\), and that member passes through \(p\).
+The total order of the pullback of \(\mathfrak m_p\) on \(L\) is
+therefore at least \(e\). Equations \eqref{eq:hb-degrees},
+\eqref{eq:hb-jacobian} and \eqref{eq:hb-order} give
+\[
+ \frac{d^l s}{s_j}
+ \leq (1+C\rho^l)\sum_U(1+r_U)(U\cdot L)
+ \leq 2(1+C\rho^l)(R_\pi\cdot L)
+ \leq 6(1+C\rho^l)s .
+\]
+In the last step we used adjunction and Lemma~\ref{lem:hb-leaves}:
+\(R_\pi\cdot L=2g(L)-2+3s\leq 3s\).
+Letting \(l\) tend to infinity contradicts \(\rho<d\).
+
+An infinite fibre of the plane projection on the incidence would give
+infinitely many parameters through one point, hence a common base point.
+The normalization is finite and the projection is proper, proving the
+last assertion.
+\end{proof}
+
+\subsection{Horizontal ramification and divisibility}
+
+The source \(X_{j+l}\) is now the normalization of
+\eqref{eq:hb-full}, by uniqueness of the finite normal model over the
+source plane. Denote its finite map to \(X_j\) by \(G\). It commutes
+with the parameter projections via \(A_{j+l}\to A_j\), since the
+identity holds generically.
+
+Call a prime curve on \(X_j\) horizontal if it dominates \(A_j\) and
+vertical otherwise. Define \(R_{\pi_j}\) on the smooth locus and take
+its closure. Intersections with a general fibre, including those of
+divisors pulled back by \(G\), can be computed after deleting the
+finitely many singular points and their finite images and inverse
+images. Thus the following calculations do not require Weil divisors
+to be Cartier at singular points. Adjunction gives
+\begin{equation}\label{eq:hb-ramification}
+ R_{\pi_j}\cdot L_j=3s_j+2g(L_j)-2.
+\end{equation}
+
+Suppose a horizontal component \(U\) of \(R_{\pi_j}\) has plane image
+not contained in \(B\). Then \(f^l\) is \'{e}tale above the generic point
+of that image for every \(l\). The base change \(G\) is \'{e}tale above
+the generic point of \(U\), and every prime above \(U\) is horizontal
+and ramified for \(\pi_{j+l}\). The projection formula gives
+\[
+ 3s_{j+l}\geq G^*U\cdot L_{j+l}
+   =e(U\cdot L_j)\geq d^l s_{j+l}/s_j ,
+\]
+a contradiction for \(l\) large. Thus every horizontal ramification
+component maps into \(B\).
+
+For each plane prime \(D\) put
+\[
+ w_D=\gcd\bigl\{ e_Z(f^l): l\geq 0,\ f^l Z=D,\ Z\not\subset B\bigr\},
+\]
+where \(e_Z\) denotes the ramification index at the generic point of
+the prime \(Z\). For \(D\not\subset B\) the term \(l=0\) gives \(w_D=1\).
+An empty set would mean that all backward components of \(D\) belong
+to the finite list of components of \(B\). In this finite set of
+backward components every member has a predecessor, and a prime has
+only one forward image. The set is therefore permuted, and its union
+is totally invariant. This case has been excluded.
+
+Let a horizontal prime above \(D\) for \(\pi_j\) have index \(r\).
+For any \(Z,l\) in the defining set, the normalized base change above
+the two primes has index
+\[
+ r/\gcd\bigl(r,e_Z(f^l)\bigr)
+\]
+over \(Z\). This is the calculation for two power maps over a strictly
+henselian discrete valuation ring in residue characteristic zero.
+There is a prime in the base change over the two generic points,
+since the two residue field extensions have nonzero tensor product
+over the function field of \(D\). It remains horizontal because the
+parameter map is finite. Its index is one by the preceding paragraph.
+Thus \(r\mid w_D\).
+
+Put \(\Delta=\sum_D(1-1/w_D)D\). Appending one step to a backward
+path gives \(w_{fD}\mid e_D(f)w_D\). Comparing coefficients yields
+\[
+ R_f+\Delta-f^*\Delta
+ =\sum_D\left(\frac{e_D(f)}{w_{fD}}-\frac1{w_D}\right)D\geq 0 .
+\]
+Its degree is \((d-1)(3-\deg\Delta)\), so \(\deg\Delta\leq 3\).
+For each horizontal prime the inequality
+\(r-1\leq r(1-1/w_D)\) follows from divisibility, and vertical
+components do not meet a general fibre. Consequently
+\begin{equation}\label{eq:hb-delta}
+ 3s_j+2g(L_j)-2\leq \pi_j^*\Delta\cdot L_j=s_j\deg\Delta .
+\end{equation}
+
+\subsubsection{The equality case}
+
+If \(\deg\Delta=3\), then \(f^*\Delta=\Delta+R_f\). Take
+\(M=\operatorname{lcm}_D w_D\) and a homogeneous equation \(P\) for
+\(M\Delta\). Let \(\eta:Y\to\mathbf P^2\) be the normalization of
+the cyclic cover \(v^M=P(x)\) in the total space of \(\mathcal O(3)\).
+The integers \(M(1-1/w_D)\), together with \(M\), have greatest common
+divisor one, so the cover is connected. Its ramification index along
+\(D\) is exactly \(w_D\), whence
+\(K_Y\sim_{\mathbf Q}\eta^*(K_{\mathbf P^2}+\Delta)\sim_{\mathbf Q}0\).
+For a fixed homogeneous lift of \(f\) with Jacobian determinant \(J_f\),
+the divisor identity gives
+\[
+ P(f(x))=cP(x)J_f(x)^M,\qquad c\in\mathbf C^* .
+\]
+Thus \((x,v)\mapsto(f(x),c^{1/M}J_f(x)v)\) defines a lift on the cyclic
+cover and, by normalization, a morphism \(F:Y\to Y\). This morphism
+is finite by properness and finiteness of \(\eta F=f\eta\). Its
+effective ramification divisor is numerically trivial, hence zero.
+Thus \(F\) is quasi-\'{e}tale and has degree \(d^2>1\).
+
+We use Nakayama's theorem for complex normal projective surfaces
+(\emph{On complex normal projective surfaces admitting non-isomorphic
+surjective endomorphisms}, Section~7.3, as stated by Cascini, Meng
+and Zhang, \emph{Polarized endomorphisms in arbitrary characteristic},
+arXiv:1710.01903, p.~3). A normal projective surface with
+\(K_Y\sim_{\mathbf Q}0\) and a non-isomorphic quasi-\'{e}tale
+endomorphism is \(\mathbf Q\)-abelian.
+
+We record why the cover may be taken equivariant. Take the Galois
+closure of a finite quasi-\'{e}tale cover of \(Y\) by an abelian surface.
+The closure is quasi-\'{e}tale over that surface, hence \'{e}tale by
+purity and itself an abelian surface. Quotienting first by the
+translations in the Galois group, write \(Y=A/G_0\) with \(G_0\)
+acting faithfully on the tangent space by its linear parts.
+The topological fundamental group \(\Gamma\) of \(Y_{\rm reg}\)
+is a group of complex affine transformations with translation lattice
+\(\Lambda\) of finite index and quotient \(G_0\). Indeed, passing to
+the preimage of \(Y_{\rm reg}\) removes only finitely many points of
+\(A\), and removing a discrete closed subset of \(\mathbf C^2\) leaves
+it simply connected.
+
+By purity \(F^{-1}(Y_{\rm reg})\to Y_{\rm reg}\) is \'{e}tale, so the
+source is smooth and differs from \(Y_{\rm reg}\) by finitely many
+points. Therefore \(F\) induces a finite-index self-embedding of
+\(\Gamma\), up to base points. The image of \(\Lambda\) is abelian and
+has finite index in \(\Gamma\). Each of its elements centralizes a
+finite-index sublattice of \(\Lambda\), forcing its linear part to be
+the identity. The image is consequently contained in \(\Lambda\).
+The lifting criterion gives a lift on \(A\) minus finitely many points.
+It is algebraic, since it is obtained from a degree-one connected
+component of the finite \'{e}tale pullback cover. A rational map from a
+smooth variety to an abelian variety extends to a morphism. Composing
+the covering of \(Y\) with \(\eta\) now gives the finite equivariant
+abelian cover excluded by Proposition~\ref{prop:abelian}.
+
+
+\subsubsection{The strict inequality case}
+
+If \(\deg\Delta<3\), equation \eqref{eq:hb-delta} gives a uniform
+bound on \(s_j\). We claim that the entire branch locus of each
+\(\pi_j\) is contained in \(B\). If a branch curve \(D\) were not
+contained in \(B\), the branch locus of \(\pi_{j+l}\) would contain
+the whole of \(f^{-l}D\) by \eqref{eq:hb-full} and \'{e}taleness over
+the generic point of \(D\). This inverse image is reduced of degree
+\(d^l\deg D\).
+
+On the other hand the inverse image of a general line under \(\pi_i\)
+is a smooth integral curve by Bertini, since the system has no base
+points, its image is two-dimensional and the general member avoids the
+singularities of \(X_i\). It maps birationally to its image in
+\(\mathbf P^1\times A_i\) by the definition of the incidence surface.
+The two projection degrees are \(k\) to the line and \(s_i\) to \(A_i\).
+By adjunction the image has arithmetic genus
+\[
+ (s_i-1)(k-1)+s_i g(A_i).
+\]
+Each intersection of the general line with a branch curve contributes
+at least one to ramification over the line. Riemann--Hurwitz therefore
+bounds the degree of the reduced branch locus by
+\(2s_i(k-1+g(A_i))\leq 2ks_i\), contradicting the preceding growth.
+Purity excludes isolated branch points.
+
+The \(\pi_i\) are now normal covers of fixed degree \(k\) unramified
+off \(B\). There are only finitely many isomorphism classes over the
+plane: the fundamental group of \(\mathbf P^2\setminus B\) is finitely
+generated, and extension by finite normalization is unique.
+Fix a resolution of each of these finitely many covers. On each such
+resolution a general fibre class \(L\) satisfies
+\[
+ L^2=0,\qquad 0<L\cdot\pi^*H\leq\sup_i s_i,\qquad (\pi^*H)^2=k>0 .
+\]
+The Hodge index theorem makes the orthogonal complement of \(\pi^*H\)
+negative definite, so these classes are bounded in the real numerical
+divisor space. Only finitely many integral numerical classes occur.
+Equal classes give the same fibration up to a change of base: two
+general fibres have intersection zero, so the second parameter is
+constant on a general connected fibre of the first, and conversely.
+
+Some two distinct levels thus have the same family. A positive iterate
+of \(f\) maps general members of this family to members of the same
+family. Through a general point the \(k\) members have distinct tangent
+lines. Otherwise on a sufficiently small open set two local sheets of
+the incidence would give the same holomorphic line field. Uniqueness of
+its local integral curves would force two different integral members
+to coincide. The bijection on general members through a point therefore
+gives an invariant algebraic \(k\)-web, contrary to Section~\ref{sec:web}.
+
+For clarity, when \(k=1\) this is a pencil. For \(k\geq 3\) the
+classification in \cite[Theorem C]{FPweb} in the absence of totally
+invariant curves gives, after iteration, a finite equivariant quotient
+of a complex torus. The pullback of a line is ample, so the torus is
+abelian and Proposition~\ref{prop:abelian} applies. For \(k=2\), a
+further invariant web with new directions gives a web of order at
+least three by taking the union of distinct directions. In the remaining
+irreducible case, the product quotients in
+\cite[Theorem E, cases (ii) and (vi)]{FPweb} are covered by
+Section~\ref{sec:web}. The affine quotient in case (v) has a totally
+invariant line at infinity in its plane compactification, already
+excluded here.
+
+This proves Theorem~\ref{thm:hb-exclusion} in the absence of a totally
+invariant curve for every iterate.
+
+\subsection{A local calculation at a totally invariant smooth divisor}
+
+We now give the independent argument needed for the remaining case.
+We use algebraic analytic germs over a fixed number field, enlarging it
+finitely as necessary. Consider a finite germ fixing the origin,
+\begin{equation}\label{eq:hb-germ}
+ (s,t)\longmapsto (S,T)=(s^D U(s,t),\phi(s,t)),\qquad
+ U(0,0)\ne 0,\qquad b=\operatorname{ord}_t\phi(0,t),\quad 1\leq b\leq D ,
+\end{equation}
+where \(D\geq 2\). Assume that the critical branches through the origin
+other than \(s=0\), together with all their positive images, form a
+finite collection of algebraic curve germs. None of these images can
+be the boundary \(s=0\), since its inverse image is the boundary.
+For \(b>1\) write \(\mathscr M\) for the set of their distinct Puiseux
+roots in \(t\) over \(s\), including all conjugates.
+
+\begin{lemma}\label{lem:hb-local}
+Under these hypotheses the following hold.
+\begin{enumerate}
+\item If \(1<b<D\), the set \(\mathscr M\) consists of a single root.
+\item Suppose \(b=D\) and \(\mathscr M\) has at least two roots. Let
+\(\alpha=a/M>0\) in lowest terms be the minimum order of the difference
+of two distinct roots, and let \(h(s)\) be their common truncation in
+orders strictly less than \(\alpha\). Then \(h\) is a polynomial in
+\(s\). In the chart
+\[
+ s=w^M,\qquad t=h(w^M)+w^a z
+\]
+the map has a lift
+\begin{equation}\label{eq:hb-chart}
+ w'=w^D U(s,t)^{1/M},\qquad z'=H(z)+O(w)
+\end{equation}
+regular near every finite point of \(w=0\), with \(H\) a polynomial of
+degree \(D\). No finite periodic point of \(H\) of period \(r\) has
+local degree \(D^r\) for \(H^r\).
+\item If \(1<b\leq D\) and there is only one root, an algebraic analytic
+change of coordinates preserving \(s\) makes the two components
+\(s^D\) and \(t^b\), respectively, times units.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the calculation change the source coordinate alone to
+\(r=sU^{1/D}\), so that \(S=r^D\), and write \(T=\psi(r,t)\).
+Weierstrass preparation factors the derivative \(\psi_t\), taken
+with \(r\) fixed, as a unit times \(b-1\) linear factors in Puiseux
+series. Their roots, counted with multiplicities, are exactly the
+nonboundary critical roots in these coordinates, since the Jacobian
+is \(Dr^{D-1}\psi_t\).
+
+Suppose first that there are at least two marked roots and define
+\(\alpha,a,M,h\) as in the second assertion, allowing also \(b<D\).
+Conjugation invariance makes the common truncation \(h\) a polynomial
+in integral powers of \(s\). In the new source coordinates the graph
+\(t=h(s)\) has equation \(t=\widehat h(r)\). Since \(r\) is \(s\)
+times a unit and \(r_t\) is divisible by \(s\),
+\[
+ t-\widehat h(r)=(t-h(s))(1+O(s)).
+\]
+Indeed the left side vanishes on the graph, and its \(t\)-derivative
+at fixed \(s\) is \(1+O(s)\). Thus the relative orders are preserved,
+and the coefficients at order \(\alpha\) change by one common
+nonzero scalar, up to choices of Puiseux parameter.
+
+Choose roots of \(U\) compatibly and put
+\(v=wU(s,t)^{1/(DM)}\), so \(r=v^M\) and \(w'=v^D\).
+Substitute \(t=\widehat h(v^M)+v^a y\). We obtain
+\begin{equation}\label{eq:hb-expansion}
+ \psi(v^M,\widehat h(v^M)+v^a y)
+    =J(v)+v^{ab}\bigl(P(y)+O(v)\bigr),
+ \qquad J(v)=\psi(v^M,\widehat h(v^M)),
+\end{equation}
+where \(P\) has degree exactly \(b\). To see this, differentiate the
+left side in \(y\). Each of the \(b-1\) Weierstrass factors contributes
+\(v^a\) times a factor with leading term \(y-c\), where \(c\) is the
+critical root's coefficient at the chosen scale. The chain rule supplies
+one more factor \(v^a\). Integrate back in \(y\) with \(P(0)=0\).
+Although individual roots may require further Puiseux powers, the
+substituted function is analytic in \(v,y\), so the remainder after
+division by \(v^{ab}\) is \(O(v)\). The leading ratio \(v/w\) is
+constant and nonzero, independent of \(z\). In the original chart
+\(y\) consequently has leading term a fixed nonzero multiple of \(z\).
+Every root of \(P'\) is among the leading coefficients of the marks
+in the \(y\)-coordinate.
+
+Each marked root maps to a marked root, whence along each of them
+\[
+ T-h(S)=O(v^{aD}).
+\]
+For \(b<D\), comparison at order \(ab\) in \eqref{eq:hb-expansion}
+makes \(P\) constant on the set of marked leading coefficients.
+The fibre over that value contains every finite critical point of
+\(P\). A degree \(b\) polynomial has total finite ramification \(b-1\),
+so that fibre has just one distinct point. The choice of the minimum
+difference order gives at least two distinct marked coefficients.
+This contradiction proves the first assertion.
+
+If \(b=D\), substituting any mark gives
+\(J(v)-h(v^{MD})=O(v^{aD})\). Hence
+\((T-h(S))/(w')^a\) is regular at every finite \(z\) on \(w=0\).
+Its restriction \(H\) is \(P\) after a nonzero rescaling of the
+argument and addition of a constant. In the \(z\)-coordinate the
+critical points of \(H\) are exactly the leading coefficients of
+the critical roots. All marked coefficients are obtained from these
+by repeatedly applying \(H\) and changing the choice of \(M\)-th
+root of \(s\). This follows by lifting each successive image of a
+critical branch to the chart and including all conjugate lifts.
+
+If a finite periodic orbit had full local degree for its return,
+the local degree at every step would be \(D\). A polynomial has at
+most one such finite point, so it would be fixed and the only finite
+critical point. For \(M>1\) that point must be zero: the critical
+coefficient set is invariant under \(z\mapsto\xi^{-a}z\) for
+\(\xi^M=1\), and \(\gcd(a,M)=1\). For \(M=1\) there is no change
+of root to consider. In either case all marked coefficients coincide,
+contrary to the choice of \(\alpha\). This proves the second assertion.
+
+Finally a unique Puiseux root gives a smooth graph \(t=\gamma(s)\)
+by conjugation invariance. The graph is fixed. In the source variables
+\(r,t\), the function \(T-\gamma(S)\) vanishes on this graph and its
+derivative in \(t\) at fixed \(r\) vanishes there to order exactly
+\(b-1\) by the factorization above. Thus \(T-\gamma(S)\) is
+\((t-\gamma(s))^b\) times a unit. The graph is a branch of an
+algebraic critical curve, so the coordinate \(t-\gamma(s)\) is
+algebraic analytic. This proves the last assertion.
+\end{proof}
+
+\subsection{Excluding chains with large local degree}
+
+Consider a compatible sequence of irreducible curve branches at the
+fixed point of \eqref{eq:hb-germ}, each mapped to the preceding one.
+Write \(Q_n\) for the local degree from the normalization of the
+\(n\)-th branch to that of the initial branch. We allow a fixed
+dominant generically finite algebraic chart over the original plane.
+The branches are lifts of branches of pairwise distinct integral plane
+curves of degrees \(m_n\), with uniformly bounded local degrees under
+projection to those plane branches. They are not contained in \(s=0\).
+Suppose the centres and the corresponding points of the normalizations
+are defined over extensions of bounded degree of a fixed number field.
+In the application the initial chart is the plane itself. We will
+use the more general version once after a change of scale.
+
+\begin{lemma}\label{lem:hb-growth}
+With the preceding assumptions and the finiteness hypothesis of
+Lemma~\ref{lem:hb-local}, the inequalities
+\begin{equation}\label{eq:hb-growth}
+ Q_n\geq c D^n m_n,\qquad c>0,\qquad m_n\longrightarrow\infty
+\end{equation}
+cannot hold for all \(n\).
+\end{lemma}
+
+\begin{proof}
+We first note an order bound. A fixed nonzero algebraic function germ
+has finite positive order at most \(C m_n\) along these branches,
+apart from finitely many exceptions. Indeed it satisfies a polynomial
+equation over the plane function field with nonzero constant term.
+Clearing denominators, all coefficients can be taken to be affine
+polynomials in plane coordinates. On a branch where the germ has
+positive order the constant term has at least that order. Its order
+is bounded by B\'ezout times the bounded local degree of projection.
+Only finitely many of the distinct plane curves can be contained in
+its zero set. The same argument excludes identically vanishing germs
+on infinitely many of the branches. Discarding a finite initial part
+of the chain preserves \eqref{eq:hb-growth} with a different positive
+constant, by multiplicativity of local degrees.
+
+If \(b=1\), the surface local degree at the fixed point is \(D\),
+as follows by taking the length of the quotient by
+\((s^D,\phi(s,t))\). The local degree of any branch under the
+\(n\)-th iterate is at most \(D^n\), by counting preimages of a
+nearby point of the punctured target branch. This contradicts
+\eqref{eq:hb-growth}.
+
+If \(1<b<D\), Lemma~\ref{lem:hb-local} gives a coordinate
+\(\tau=t-\gamma(s)\) with \(\tau'=\tau^b\) times a unit.
+Write \(a_0,a_n\) for its orders on the initial and \(n\)-th branches,
+after omitting any branches contained in \(\tau=0\). Then
+\[
+ Q_na_0=b^na_n\leq C b^n m_n ,
+\]
+again impossible.
+
+Suppose \(b=D\) with a single marked root. In the coordinates of the
+lemma both components of the \(n\)-th iterate are \(D^n\)-th powers
+of the respective variables times units. Taking analytic \(D^n\)-th
+roots of the units gives an invertible coordinate change in the source
+making both components pure powers. Take normalization parameters
+\(u\) in the source and \(v\) in the target so that \(v=u^{Q_n}\).
+If a target coordinate has order \(a_0>0\), the corresponding new
+source coordinate has expansion
+\[
+ u^{a_0 Q_n/D^n} V(u^{Q_n}),
+\]
+where \(V\) is a unit. As above we can discard the finitely many
+branches lying on a coordinate axis. If the numerator of \(Q_n/D^n\)
+in lowest terms were greater than one, it would divide both initial
+exponents and \(Q_n\). Both coordinate functions would be invariant
+under the same nontrivial rotation of \(u\), contrary to generic
+injectivity of the normalization of a branch. Thus \(Q_n\leq D^n\),
+contradicting \eqref{eq:hb-growth}.
+
+It remains to treat \(b=D\) with several marked roots. For the
+\(\alpha,h\) of Lemma~\ref{lem:hb-local} write on a branch
+\[
+ \beta=\frac{\operatorname{ord}(t-h(s))}{\operatorname{ord}s}.
+\]
+If \(\beta<\alpha\), it is unchanged by one forward step. Indeed
+repeat the derivative calculation of \eqref{eq:hb-expansion} at
+scale \(\beta\) with the same common graph. All critical coefficients
+at this smaller scale are zero, and the constant term error has order
+at least \(D\alpha>D\beta\) in \(r\). The leading polynomial is
+\(c_1z^D\), \(c_1\ne 0\), and the branch has nonzero coefficient at
+this scale. If \(\beta\geq\alpha\), formula \eqref{eq:hb-chart}
+preserves that inequality. Consequently either all branches have
+the same smaller scale \(\beta\), or all lie in the finite \(z\)-chart
+at scale \(\alpha\). Write the chosen scale in lowest terms as \(a/M\)
+and make the corresponding substitution in \eqref{eq:hb-chart},
+using \(H(z)=c_1z^D\) at the smaller scale.
+
+There are at most \(M\) lifts of each branch under \(s=w^M\).
+The value of \(z=(t-h(s))/w^a\) is finite on every lift. A compatible
+infinite sequence of lifts exists by taking forward images from
+arbitrary depths and using finite branching. The local degrees
+\(\delta_i\) of projection from these lifts lie between \(1\) and
+\(M\). Thus the new composite local degree is \(Q_n\delta_n/\delta_0\)
+and still satisfies \eqref{eq:hb-growth} up to a fixed factor.
+The new branches still have uniformly bounded local projection degrees
+to the original plane. For the arithmetic assertion, the extension
+\(w^M=s\) on a normalized branch gives at most \(M\) geometric points
+over its marked normalization point, and the new \(z\)-value is the
+residue of a regular function there. The coordinate changes are
+defined over a fixed finite extension. Hence the degrees of the
+lifted points and their centres remain bounded.
+
+Let \(z_n\) be the centre on \(w=0\). We have \(H(z_n)=z_{n-1}\).
+Since \(H\) is a polynomial of degree \(D\) over a number field,
+the inverse height estimate and Northcott's theorem imply that the
+\(z_n\) take only finitely many values. Each point of this compatible
+infinite backward path has arbitrarily long predecessors in the same
+finite set. It follows that the whole path lies on a periodic orbit.
+Passing to its period and the corresponding arithmetic subchain gives
+a fixed centre. The new boundary coordinate is \(w\), and the new
+tangential local degree is strictly less than the new boundary exponent.
+At the smaller scale this follows from \(z_n\ne 0\), and at scale
+\(\alpha\) it follows from Lemma~\ref{lem:hb-local}(2).
+
+The new germ is finite, since its restriction to \(w=0\) has positive
+finite local degree and its normal component is a power of \(w\) times
+a unit. The local finiteness hypothesis remains valid. For a fixed
+iterate, the critical branches come from a finite union of inverse
+images of the original critical branches, and their forward images
+eventually belong to the original finite collection. Off \(w=0\)
+the chart is locally \'{e}tale. Thus every nonboundary critical branch
+of the new germ and all its images lie among strict transforms under
+this fixed substitution of finitely many algebraic germs. Only finitely
+many such branches pass through the chosen point. This reduces to
+the cases \(b<D\) proved above and finishes the proof.
+\end{proof}
+
+\subsection{Application to a totally invariant curve}
+
+\begin{proposition}\label{prop:hb-invariant-line}
+If some positive iterate of the postcritically finite endomorphism
+\(f\) has a totally invariant curve, then no chain as at the start
+of this section exists.
+\end{proposition}
+
+\begin{proof}
+By the classification of totally invariant plane curves
+\cite[Section 4]{FJ}, a further iterate has a totally invariant line
+\(L\). Enlarge the number field once to define the line, take the
+corresponding subsequence and write \(D\) for the new algebraic degree.
+Discard any initial terms needed to ensure \(C_i\ne L\). Mark
+\(S_i=\nu_i^{-1}(L)\) on \(E_i\), with reduced support. The marks are
+nonempty, \(\#S_i\leq m_i\), and \(u_i^{-1}S_{i-1}=S_i\).
+Riemann--Hurwitz gives
+\[
+ 2g(E_i)-2+\#S_i
+ \geq(\deg u_i)\bigl(2g(E_{i-1})-2+\#S_{i-1}\bigr).
+\]
+Starting from any fixed level \(j\), iterate and divide by the composite
+degree \(D^n m_{j+n}/m_j\). The resulting upper bound on
+\(2g(E_j)-2+\#S_j\) is at most \(m_j/D^n\). Hence each \(E_j\) is
+rational and each \(S_j\) has at most two points. The number of marks
+is nondecreasing, so eventually the maps on marks are bijections and
+each arrow is totally ramified at every mark.
+
+Choose a compatible path of marks after this truncation. The local
+degree to the initial branch is exactly \(D^n m_n/m_0\). Each marked
+normalization point has field degree at most two over the fixed number
+field. Its plane image therefore has bounded field degree and bounded
+height by inverse iteration under a polarized map. Northcott gives a
+finite set of plane centres. As before, the existence of a compatible
+infinite backward path forces these centres to lie on a periodic
+orbit. This argument uses the entire path, since a single ramification
+point chosen independently at a deep level could be strictly preperiodic.
+
+Take the return iterate, again denoting its degree by \(D\), and the
+corresponding arithmetic subchain. At the fixed plane centre choose
+algebraic coordinates \(s,t\) with \(L=\{s=0\}\). Total invariance
+gives the normal component \(s^D\) times a unit. The tangential local
+degree \(b\) is at most \(D\) because the restriction to \(L\) has
+degree \(D\). Postcritical finiteness gives the required finiteness
+of the critical germs and their images at the centre, also for this
+iterate. All hypotheses of Lemma~\ref{lem:hb-growth} hold in the
+identity chart, with the indicated total local degrees. This is the
+desired contradiction.
+\end{proof}
+
+Proposition~\ref{prop:hb-invariant-line} disposes of the remaining
+case of Theorem~\ref{thm:hb-exclusion}, completing its proof.
+
+
+
+\section{Monodromy and parabolic weights on rational towers}\label{sec:mono}
+
+Let $f$ be an endomorphism of $X=\mathbf P^2$ of algebraic degree $d\geq 2$
+over a number field $K$. Consider pairwise distinct geometrically integral
+curves $C_i$ over $K$ with $f(C_i)=C_{i-1}$ and $m_i=\deg C_i\to\infty$.
+Write $\nu_i:E_i\to X$ for the normalization followed by the inclusion.
+In this section the $E_i$ have genus zero. We write
+\[
+ f\circ\nu_i=\nu_{i-1}\circ u_i,\qquad
+ e_i=\deg u_i=\frac{d m_i}{m_{i-1}}\leq d^2,\qquad
+ U_{i,k}=u_{i+1}\circ\cdots\circ u_{i+k}.
+\]
+The inequality follows from the degree of a general fibre of $f$, or
+from $C_i\leq f^* C_{i-1}$ as divisors. The empty composite is the
+identity. We denote a local degree by $e_P(u)$.
+
+\begin{definition}
+A parabolic weight on a complex projective line $E$ is a function
+$w:E\to\mathbf Z_{>0}\cup\{\infty\}$ equal to one off a finite set, with
+\[
+ \sum_{P\in E}(1-1/w(P))=2,\qquad 1/\infty=0 .
+\]
+Weights on a tower are compatible if at every arrow
+\begin{equation}\label{eq:mono-weight}
+ w_{i-1}(u_i(P))=e_P(u_i)\,w_i(P).
+\end{equation}
+Here a positive integer times $\infty$ is $\infty$.
+\end{definition}
+
+\begin{proposition}\label{prop:mono-tail}
+Suppose $f$ is postcritically finite and no positive iterate preserves
+an algebraic web, as in Section~\ref{sec:web}. Assume the geometric
+boundedness assertion (G) of \cite[Lemma~1.2]{HJ} and the obstruction
+to a base of genus at least two proved in Section~\ref{sec:highbase}.
+Then the rational tower admits compatible parabolic weights after
+discarding finitely many initial arrows. The points of weight greater
+than one have uniformly bounded degree over $K$.
+\end{proposition}
+
+We first control the arithmetic of the tower. The geometric part of the
+proof will bound a group index for each fixed number of consecutive
+arrows. A compactness argument for covers will convert these bounds to
+weights. The order of the quantifiers matters, since the first level at
+which the group index is controlled can depend on the number of arrows.
+
+\subsection{A common reduction of the covers}
+
+Let $B$ be the reduced union of all strictly positive images of the
+critical divisor. It is a curve and $f(B)\subseteq B$. After truncation
+no $C_i$ is contained in $B$. Put
+\[
+ S=\nu_0^{-1}(B),\qquad
+ M_i=\bigcup_{k\geq 1}\operatorname{Br}(U_{i,k}),
+\]
+where $\operatorname{Br}$ denotes the set of branch values. We have
+\begin{equation}\label{eq:mono-marks}
+ M_i\subseteq \nu_i^{-1}(B)\subseteq U_{0,i}^{-1}(S),\qquad
+ [K(P):K]\leq 2d^2-2\quad(P\in M_i).
+\end{equation}
+Indeed, an ambient local biholomorphism identifies a branch with its
+image branch, hence induces local degree one on their normalizations.
+A branch value of a composite therefore comes from a ramification
+point of one arrow whose plane image is critical for $f$. The
+ramification divisor of that arrow is defined over $K$ and has degree
+$2e_j-2$. Applying maps over $K$ cannot increase residue degrees.
+
+\begin{lemma}\label{lem:mono-reduction}
+For each fixed $b$, the number of points in $U_{0,i}^{-1}(S)$ of
+degree at most $b$ over $K$ is bounded independently of $i$.
+Moreover the gaps between consecutive indices $i$ with $e_i>1$ are
+bounded.
+\end{lemma}
+
+\begin{proof}
+Make a single finite extension splitting $S$ and identifying $E_0$
+with a projective line. Choose a localization $R$ of the ring of
+integers at a good finite place with residue field $k=\mathbf F_q$ of
+characteristic $p>d^2$. We use the same letters for fixed data and
+their models. The points of $S$ extend to disjoint sections. We may
+assume that $f$ is finite, that $f(B)\subseteq B$, that $f$ is
+\'etale over $X\setminus B$, and that $\nu_0$ maps
+$\mathcal U=\mathbf P^1_R\setminus S$ into $X\setminus B$.
+These conditions involve only fixed data and hold after excluding
+finitely many places by spreading out. Forward invariance of $B$
+ensures that every $f^i$ is finite \'etale over $X\setminus B$.
+
+Consider the finite \'etale $\mathcal U$-scheme
+\[
+ \mathcal V_i=\mathcal U\times_{\nu_0,X,f^i}X .
+\]
+Its generic fibre has an open and closed component identified with
+$E_i\setminus U_{0,i}^{-1}(S)$ via $(U_{0,i},\nu_i)$. The map to its
+image is finite, is birational since $\nu_i$ is generically one-to-one,
+and the target component is normal. Since $\mathcal V_i$ is normal
+and flat over $R$, this component extends to an open and closed
+component $\mathcal W_i$. Applying $f$ to the plane coordinate gives
+maps $\mathcal W_i\to\mathcal W_{i-1}$ by the generic-fibre identity
+and density. A morphism between finite \'etale covers of a common
+base is finite \'etale, as is seen after an \'etale trivialization.
+Its rank here is $e_i$ by connectedness of the target.
+
+Let $\mathcal Y_i$ be the normalization of $\mathbf P^1_R$ in the
+function field of $\mathcal W_i$. It is finite over $\mathbf P^1_R$
+by excellence, and proper over $R$. We check smoothness over this
+same $R$ at the missing sections. In the strictly henselian local
+ring of the base surface at a closed point of such a section, choose
+its equation $z=0$, and take $w^N=z$ with $N=((d^2)!)^i$.
+The ring obtained is regular strictly henselian, since $z$ is a
+relative parameter and the extension is local with unchanged
+residue field. All horizontal ramification indices divide $N$ by
+multiplicativity of local degrees. After normalization of the base
+change the cover is \'etale in codimension one, by the tame
+Abhyankar lemma along $w=0$ and by the open cover elsewhere.
+Purity of the branch locus makes it \'etale everywhere, hence split.
+The strictly henselian base contains all $N$-th roots of unity.
+Every original local field factor is therefore a subextension of
+the cyclic Kummer extension just used. Its normalization has the
+form $z=v^a$ with $a\mid N$, which is smooth over the valuation
+ring. This argument uses compatibility of normalization with
+\'etale localization. See also the
+\href{https://stacks.math.columbia.edu/tag/0EYG}{Stacks Project,
+Tag 0EYG} and
+\href{https://stacks.math.columbia.edu/tag/0BMB}{Tag 0BMB}.
+In particular the reduced inverse images of the sections are
+finite \'etale over $R$ and geometrically distinct markings stay
+distinct on reduction.
+
+Geometric integrality of the generic fibre gives
+$H^0(\mathcal Y_i,\mathcal O)=R$, since this ring is a finite
+$R$-subalgebra of the fraction field of $R$. By
+\href{https://stacks.math.columbia.edu/tag/03H0}{Stein factorization}
+the fibres are geometrically connected. Smoothness then gives
+geometric integrality. Constancy of genus and the existence of a
+point on every smooth genus zero curve over a finite field identify
+each special fibre with $\mathbf P^1_k$. On these fibres the open
+maps extend uniquely to maps of smooth complete curves, still of
+degree $e_i$ by their rank on the open sets. Their composites to
+level zero agree with the normalization projections by density.
+
+The markings of degree at most $b$ reduce, after choosing a
+prolongation of the place, to distinct points over extensions of $k$
+of degrees at most $b$. The union of these finite sets of points on
+$\mathbf P^1_k$ has uniformly bounded size. This proves the first
+assertion, and in particular bounds $|M_i|$ by
+\eqref{eq:mono-marks}.
+
+To prove the second assertion choose a prime $r>d^2$. For $e_i>1$
+choose a geometric point $t$ of exact degree $r$ on the special fibre
+at level $i-1$. Every image down to level zero still has degree $r$.
+Indeed the degree could only drop to one, which would give a fibre
+of degree less than $r$ containing a closed point of degree $r$.
+Thus the level-zero point lies outside $S$. Over $t$ choose two
+distinct points of the special fibre of $\mathcal W_i$, using
+\'etaleness. Both are defined over the fixed field
+$k'=\mathbf F_{q^{r(d^2)!}}$. Their plane coordinates $x,x'$ are
+distinct because the points belong to the actual fibre product
+$\mathcal V_i$ and have the same level-zero coordinate. Yet
+$f(x)=f(x')$.
+
+If the next $l$ arrows all have degree one, the two points lift
+backwards through $l$ isomorphisms over $k'$. Both $x$ and $x'$
+then have prehistories of length $l$ in the finite set
+$\mathbf P^2(k')$. If $l\geq\#\mathbf P^2(k')$, repetition in each
+prehistory puts both endpoints on cycles. A self-map is injective
+on the union of its cycles, contradicting their common image.
+Finally $e_i>1$ infinitely often since
+$\prod_{j=1}^i e_j=d^i m_i/m_0\to\infty$.
+\end{proof}
+
+\subsection{Permutation groups on surfaces}
+
+\begin{lemma}\label{lem:mono-jordan}
+There is an absolute constant $J$ with the following property.
+Let $V$ be a smooth complex projective surface which is not of
+general type and admits no dominant rational map to a curve of genus
+at least two. Each finite subgroup $G$ of $\operatorname{Bir}(V)$
+has a normal subgroup $N$ of index at most $J$ that is nilpotent
+of class at most two.
+\end{lemma}
+
+\begin{proof}
+It suffices first to bound the index without normality, since taking
+the normal core replaces a bound by at most its factorial. We use
+the Enriques--Kodaira classification. A useful elementary observation
+is that in an extension of an abelian group by a kernel of bounded
+order we may centralize the kernel at bounded index. The resulting
+group has central commutator subgroup.
+
+For rational surfaces use the Jordan theorem for the plane Cremona
+group, for instance
+\href{https://arxiv.org/pdf/1610.09654}{Yasinsky, Corollary~3.5}.
+For an irrational ruled surface the ruling is preserved, since a
+rational curve maps constantly to the base. The base is elliptic,
+so we may restrict its image to translations at index at most six.
+The kernel acts faithfully on the generic projective line. By the
+classification of finite subgroups of $\operatorname{PGL}_2$ over
+an algebraic closure, it has bounded order or is cyclic or dihedral
+with a characteristic cyclic subgroup of order greater than two
+and index at most two. In the latter cases the whole group acts on
+this cyclic subgroup by identity or inversion. Indeed semilinear
+conjugation preserves the unordered pair of ratios of the two
+eigenvalues of a generator, since these ratios are constant roots
+of unity. The centralizer has index at most two, and its intersection
+with the kernel is precisely the cyclic subgroup. This is a central
+extension of an abelian group.
+
+For nonnegative Kodaira dimension the group acts regularly on the
+unique minimal model. For an abelian surface the kernel of the
+action on integral first homology consists of translations. A
+finite subgroup of $\operatorname{GL}_4(\mathbf Z)$ has bounded
+order by reduction modulo three. For a K3 surface use faithful
+action on integral second cohomology by the Torelli theorem, and
+the same bound in rank $22$. For Enriques and bielliptic surfaces
+use the canonical cyclic cover, respectively a K3 or an abelian
+surface. Every automorphism lifts, since its action preserves the
+canonical bundle and a trivialization of its appropriate power up
+to a scalar, which has a root over $\mathbf C$. Take all lifts of
+the finite group and pass the index bound back to the quotient.
+
+For Kodaira dimension one use the Iitaka genus one fibration.
+The base has genus zero or one. Its finite group of automorphisms
+has an abelian subgroup of bounded index by the same classification
+for $\mathbf P^1$ or by taking translations on an elliptic curve.
+In the fibre kernel let $T_0$ be the translations of the generic
+fibre, viewed as points of its Jacobian over the base function field.
+This description also applies to a torsor without a section.
+The subgroup is normal in the full group, as it is characterized
+in the fibre kernel by trivial action on differentials. Its index
+in the kernel is at most six. If the $j$-invariant varies, an
+element of order $n$ in $T_0$ gives a nonconstant map from the
+base to the modular curve $X_1(n)$. Since $g(X_1(n))\to\infty$,
+Riemann--Hurwitz bounds $n$ absolutely. The rank of a finite
+subgroup of an elliptic curve is at most two, so the kernel has
+bounded order. If $j$ is constant, identify the geometric generic
+fibre with a constant elliptic curve. Its torsion points are
+constant, so semilinear conjugation on $T_0$ acts through the
+origin-preserving automorphisms of that curve, of order at most
+six. Centralize $T_0$. If the remaining fibre kernel contains a
+nontranslation, its nonidentity linear part fixes all of $T_0$.
+Such an automorphism has at most four fixed points, as follows
+from the degree of its difference with the identity. The kernel
+is again bounded. Otherwise the remaining kernel is central.
+This proves the uniform assertion in all cases.
+\end{proof}
+
+\begin{lemma}\label{lem:mono-action}
+If a group with the conclusion of Lemma~\ref{lem:mono-jordan}
+acts faithfully and transitively on a finite set, every nonidentity
+element moves at least the proportion $1/(4J)$ of its points.
+The same statement holds for any faithful transitive action of a
+subquotient.
+\end{lemma}
+
+\begin{proof}
+The $N$-orbits have equal size and there are at most $J$ of them.
+An element centralizing $N$ that moves a point moves its entire
+$N$-orbit. Otherwise take a nontrivial commutator with an element
+of $N$. This lies in $N$, and if it does not centralize $N$, a
+second nontrivial commutator lies in $Z(N)$. At each step the
+support size increases by at most a factor two, by writing the
+commutator as a product of conjugates of the element and its
+inverse. For a subquotient take the image of the intersection
+with $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:mono-fixed-length}
+For each fixed $k$, the geometric monodromy of $U_{i,k}$ satisfies
+the conclusion of Lemma~\ref{lem:mono-jordan} for every sufficiently
+large $i$. The constant $J$ is independent of $k$.
+\end{lemma}
+
+\begin{proof}
+Put $r=\deg U_{i,k}\leq d^{2k}$. Order all points of one general
+fibre and take a connected component of the covering of orderings.
+Its smooth completion $W_{i,k}$ is the Galois closure. Its degree is
+at most $r!$ and it branches at at most $2r-2$ values. Thus its
+genus is bounded for fixed $k$ by Riemann--Hurwitz. Applying
+$\nu_{i+k}$ to each entry gives a curve $Z_{i,k}\subset X^r$
+birational to $W_{i,k}$, since a general entry is a smooth point
+of its image curve. Every coordinate projects onto $C_{i+k}$.
+
+Consider the closure in $X^r$ of the locus of distinct ordered
+entries having the same $f^k$-image. It has finitely many surface
+components and each projection is finite. Indeed over the complement
+of the branch curve this is part of a finite \'etale cover of $X$,
+and the complete fibre product is finite flat over $X$ because
+$f^k$ is finite flat. Its components dominate $X$, and the
+distinct-entry condition is open. The curve $Z_{i,k}$ lies on a
+unique such component for large $i$, since intersections of different
+components project to a fixed finite collection of curves and points
+and $m_{i+k}\to\infty$. Here $r$ takes only finitely many values.
+Permuting positions by the stabilizer of the chosen ordering
+component gives a copy of the monodromy group: on orderings of a
+general fibre the stabilizer of a monodromy orbit under position
+permutations is conjugate to the monodromy group. It preserves
+$Z_{i,k}$, hence its unique surface component, and acts faithfully
+there since the general entries are distinct.
+
+It suffices to treat components occurring infinitely often. On a
+fixed resolution their strict transforms of $Z_{i,k}$ have bounded
+geometric genus and unbounded degree against any fixed ample divisor.
+Indeed the pullback of a line under the first projection has degree
+at least $m_{i+k}$ on them and is bounded above by a fixed multiple
+of an ample class on curves. Finitely many exceptional curves can
+be omitted. Assertion (G) rules out a resolution of general type.
+A dominant rational map from that resolution to a curve of genus
+at least two would contradict Section~\ref{sec:highbase}, applied
+to these strict transforms and the first projection. The preceding
+surface lemma now applies to the induced birational actions.
+\end{proof}
+
+
+\subsection{Fixed points on an inverse limit}
+
+The following measure-theoretic fact will make the periods of a
+local monodromy element almost surely constant on sufficiently
+small cylinders. The subgroup in the lemma is independent of the
+element.
+
+\begin{lemma}\label{lem:mono-haar}
+Let $\Gamma$ be a topologically finitely generated profinite group.
+Suppose the orders of its finite continuous quotients involve only a
+fixed finite set of primes, and $\Gamma$ has an open normal subgroup
+$N$ nilpotent of class at most two. Let $H$ be a closed subgroup and
+give $\Gamma/H$ the pushforward of normalized Haar measure. There
+is an open normal subgroup $L$ of $\Gamma$ such that on each
+$L$-orbit the fixed set of every $g\in\Gamma$ has measure zero or is
+the entire orbit.
+\end{lemma}
+
+\begin{proof}
+Write $J_0=H\cap N$ and $Z=Z(N)$. Consider the abelian profinite
+groups
+\[
+ A=N/(J_0 Z),\qquad B_0=J_0 Z/J_0\simeq Z/(Z\cap J_0).
+\]
+Here $J_0Z$ is normal in $N$ since all commutators are central.
+The open subgroup $N$ is topologically finitely generated by
+Schreier's lemma. The closure $D$ of its commutator subgroup is
+generated topologically by the pairwise commutators of finitely many
+generators. Also $Z/D$ is a closed subgroup of $N/D$. A topologically
+finitely generated abelian profinite group with the given prime
+restriction is a finite product of finitely generated $\mathbf Z_p$
+modules, and its closed subgroups have the same property, by the
+primary decomposition and the structure theorem over $\mathbf Z_p$.
+This proves that both $A$ and $B_0$ have finite torsion subgroups.
+Choose a positive integer $t$ annihilating both torsion subgroups, and set
+\[
+ L=\overline{\langle n^{2t^2}:n\in N\rangle}.
+\]
+It is characteristic in $N$, hence normal in $\Gamma$. The quotient
+$N/L$ has finite exponent. Its abelianization and its closed
+commutator subgroup are topologically finitely generated abelian
+groups of finite exponent, hence finite. Thus $L$ is open.
+
+Suppose the fixed set of $g$ on an $L$-orbit has positive measure.
+Translate a fixed point to $H$ by left multiplication, conjugating
+$g$ accordingly. Since $L$ is normal, the orbit now equals $LH/H$
+and $g\in H$. Define
+\[
+ P(n)=n^{-1}gng^{-1}\quad(n\in N),\qquad
+ [x,y]=x^{-1}y^{-1}xy .
+\]
+The set $Y=\{n\in N:P(n)\in J_0\}$ has positive Haar measure,
+by pulling the fixed set back to $L$. The identity
+\[
+ P(nm)=P(n)[P(n),m]P(m)
+\]
+shows that $P$ modulo $J_0 Z$ is a homomorphism to $A$.
+Its kernel $K_0$ has positive measure and hence finite index.
+The image is finite, so $n^t\in K_0$ for every $n\in N$.
+
+For $n\in K_0$ write $\psi(n)=P(n)\bmod J_0$ in the additive
+group $B_0$. For $n,m\in K_0$ we have
+\[
+ \psi(nm)=\psi(n)+\psi(m)+b(n,m),\qquad
+ b(n,m)=[P(n),m]\bmod J_0 .
+\]
+Centrality of commutators and the identity for $P$ imply that $b$
+is a homomorphism in each variable. Since $Y=\{\psi=0\}$ has
+positive measure, continuity of right translation in $L^1(K_0)$
+gives an open normal subgroup $U\subset K_0$ such that for every
+$u,v\in U$ some $n$ satisfies $n,nu,nv,nuv\in Y$. Indeed each
+of the three translates of $Y$ can be taken to have symmetric
+difference with $Y$ of measure less than one fourth of its measure.
+Taking second differences gives
+\[
+ b(u,v)=\psi(nuv)-\psi(nu)-\psi(nv)+\psi(n)=0.
+\]
+For $r=[K_0:U]$ it follows that $r^2b$ vanishes on $K_0\times K_0$.
+Thus $r^2\psi$ is a homomorphism whose kernel contains $Y$ and
+whose image is therefore finite. All values of $\psi$ and $b$ are
+torsion, hence killed by $t$. In particular
+\[
+ \psi(m^{2t})=2t\psi(m)+\binom{2t}{2}b(m,m)=0,\qquad
+ b(n,m^{2t})=0\qquad(m,n\in K_0).
+\]
+The product formula for $\psi$ and continuity imply that $\psi$
+vanishes on the closed subgroup generated by these $2t$-th powers.
+This contains $L$, because $n^t\in K_0$ for every $n\in N$.
+Consequently $g$ fixes all of $LH/H$, as required.
+\end{proof}
+
+\subsection{From infinite towers to a bound for finite towers}
+
+\begin{lemma}\label{lem:mono-infinite}
+Consider an infinite tower of connected covers of complex projective
+lines with uniformly bounded single degrees and with degrees of
+composites to level zero tending to infinity. Assume all branch
+values at level zero belong to a fixed finite set $S$. Suppose the
+monodromy of every composite to level zero has a normal subgroup
+of index at most $J$ nilpotent of class at most two. Then compatible
+parabolic weights exist from some level onward.
+\end{lemma}
+
+\begin{proof}
+Remove $S$ and its inverse images, and take the inverse limit
+$\Gamma$ of the finite monodromy groups on the fibres over a
+basepoint. The bonding maps are onto by construction. The inverse
+limit of the fibres is $\Gamma/H$ for the stabilizer $H$ of a
+compatible choice of points, since transitivity at every finite
+level implies transitivity on the limit by compactness. Haar measure
+pushes to the uniform probability at each level. The group
+$\Gamma$ is topologically finitely generated as a quotient of the
+profinite completion of the fundamental group of a punctured sphere.
+Every finite monodromy group acts on the rooted tree of the fibres,
+so it embeds in an iterated wreath product of symmetric groups of
+the single degrees. All prime divisors of its order are thus bounded
+by the same constant. Every finite continuous quotient of $\Gamma$
+factors through a finite level.
+
+Project a subgroup as in the hypothesis at a deep level to all
+shallower levels. The conditions of normality, index at most $J$
+and nilpotency class at most two survive projection. A diagonal
+subsequence gives a compatible family of such subgroups. Its inverse
+limit $N$ is normal of index at most $J$ and has the same class bound,
+as can be checked on finite quotients. Apply Lemma~\ref{lem:mono-haar}.
+There are finitely many $L$-orbits, each open and closed. Choose a
+level $a$ so deep that every cylinder specified by one point of the
+level-$a$ fibre lies in one such orbit.
+
+Fix one cylinder and use its point at level $a$ as basepoint on
+$E_a$. For a point $P$ of $E_a$ over $S$, take a based loop
+around $P$ in the complement of the markings at level $a$.
+Its action $\tau_P$ on the inverse limit above this basepoint is
+the restriction to the cylinder of an element of $\Gamma$, by
+projecting the loop to the punctured level-zero sphere. For each
+positive power its fixed set is null or the whole cylinder.
+Thus almost every point has period equal to the order $w_a(P)$
+of $\tau_P$ as a permutation of this cylinder, including the
+possibility of infinite order. This follows by removing the
+countably many null fixed sets of powers which act nontrivially.
+Set $w_a=1$ elsewhere.
+
+For a composite of degree $q$ to level $a$, let $\ell_P$ denote
+the length of the cycle through a uniformly sampled point of its
+general fibre for the loop about $P$. A cycle of length $h$
+contributes $h-1$ to ramification. Riemann--Hurwitz divided by $q$
+gives
+\begin{equation}\label{eq:mono-rh}
+ \sum_{P\in U_{0,a}^{-1}(S)}
+ \left(1-\mathbf E(1/\ell_P)\right)=2-2/q .
+\end{equation}
+Along a compatible point of the inverse limit the cycle lengths
+increase by divisibility to the period, since the finite quotients
+separate points. Bounded convergence gives the required sum two
+for $w_a$. Every finite local degree above $P$ divides $w_a(P)$
+when it is finite, since the corresponding power acts trivially
+even before passage to a finite quotient. Divide the weights by the
+local degrees to obtain the weights at higher levels. A composite
+local degree is the product of the successive ones, so all finite
+weights obtained are integral. For a cover $u$ of degree $e$ the
+new sum is
+\[
+ \sum_Q\left(1-\frac{e_Q(u)}{w(uQ)}\right)
+ = e\sum_P (1-1/w(P))-\sum_Q(e_Q(u)-1)=2 .
+\]
+This proves compatibility. The proof only uses the permutations,
+projections, and genus zero Riemann--Hurwitz formula. It applies
+also to a tower specified by topological covering data.
+\end{proof}
+
+\begin{lemma}\label{lem:mono-finite}
+Fix bounds for single degrees, the number of branch values of the
+whole composite on the initial line, and the index $J$ in the
+group condition of Lemma~\ref{lem:mono-infinite}. There is a number
+$A$ depending only on these bounds such that any finite tower of
+projective lines satisfying the degree and branch bounds and the
+group condition for its whole composite admits compatible parabolic
+weights after removing an initial segment of composite degree at
+most $A$.
+\end{lemma}
+
+\begin{proof}
+Otherwise take a sequence for which the least degree of a segment
+that must be removed tends to infinity. The total degrees tend to
+infinity since we can leave a single line. Suppress isomorphisms,
+through which weights can later be transported uniquely. The lengths
+then tend to infinity. Pad the branch loci to the same number of
+markings, identify the initial marked topological spheres and choose
+standard based generators. At any fixed depth there are only finitely
+many choices of fibre sizes, generator permutations and projections
+up to relabeling. Extract a diagonal subsequence with each finite
+initial part eventually constant. This gives an infinite tower of
+topological covers, completed at the punctures by their cycles.
+Each level is a sphere and each finite monodromy is a quotient of
+one of the whole groups in the sequence. Thus the preceding lemma
+applies. Use its level $a$, with the weights constructed there.
+
+For all sufficiently late towers the marked points at level $a$
+and their based loops are identified by the common initial part.
+For a fixed marked point $P$, the contribution on the left of
+\eqref{eq:mono-rh} at the last level is at least its contribution at
+any specified earlier truncation, by divisibility of cycles. Thus
+its lower limit is at least $1-1/w_a(P)$. The sum tends to two
+since the degrees above level $a$ tend to infinity. The limiting
+lower bounds already sum to two, so each contribution converges
+to its lower bound.
+
+For finite $w=w_a(P)$ and $\epsilon>0$, take a fixed truncation
+of the limiting tower at which a proportion at least $1-\epsilon$
+of the fibre points have period $w$. Such a truncation exists by
+the almost sure statement of the preceding proof. It is common to
+all sufficiently late finite towers. Above these points a last-level
+period different from $w$ is at least $2w$, decreasing the reciprocal
+by at least $1/(2w)$. Consequently the proportion moved by
+$\tau_P^w$ at the last level is at most $\epsilon$ plus $2w$ times
+the increase of this contribution since truncation. By first
+passing to the upper limit and then taking deeper truncations and
+$\epsilon\to0$, this proportion tends to zero. The stabilizer of
+the chosen level-$a$ point acts transitively on the fibre above it,
+by transitivity on the entire last fibre. Its faithful image is a
+subquotient of the full monodromy. Lemma~\ref{lem:mono-action}
+implies that $\tau_P^w$ acts identically for all sufficiently late
+towers. This last inference requires the uniform group bound on
+the whole finite tower.
+
+There are only finitely many $P$ to consider. All local degrees at
+the last level over a finite weight now divide that weight.
+Infinite weights impose no divisibility restriction. As before,
+division by local degrees gives compatible weights throughout the
+remaining segment. The initial degree through level $a$ was fixed,
+contradicting the choice of sequence.
+\end{proof}
+
+\subsection{Gluing overlapping segments}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mono-tail}]
+Listing the weights different from one, the possible signatures are
+\begin{equation}\label{eq:mono-signature}
+ (2,2,2,2),\ (2,3,6),\ (2,4,4),\ (3,3,3),\
+ (\infty,\infty),\ (2,2,\infty).
+\end{equation}
+Indeed each summand is at least $1/2$. Four terms force four
+twos, and two terms force two infinite weights. For three terms
+the reciprocals sum to one, so the smallest weight is two or three,
+giving the displayed list by ordering the remaining two.
+
+For a compatible composite of degree $q>24$ all weights on that
+segment are uniquely determined by the cover. At a target point
+of finite weight every local degree is at most six. Its fibre
+has at most four points of nontrivial source weight, so it contains
+a point of weight one. Hence the maximum local degree in that
+fibre equals the target weight. At an infinite weight the entire
+fibre consists of at most two points of infinite weight, and the
+maximum degree is at least $q/2>6$. This recovers the target
+weights in all cases, and \eqref{eq:mono-weight} recovers every
+successive weight by division. In particular every nontrivial
+target weight occurs at a branch value.
+
+By Lemma~\ref{lem:mono-reduction} the branch bound is uniform, and
+after truncation there exists $l$ such that any $l$ consecutive
+arrows include one of degree at least two. Take $A$ from
+Lemma~\ref{lem:mono-finite} with the absolute group bound above,
+and choose $a$ with $2^a>A$. Fix $k=(a+6)l+1$. By
+Lemma~\ref{lem:mono-fixed-length} every sufficiently late segment
+of exactly this length satisfies the required group bound for its
+full composite. After the first $al$ arrows we can retain compatible
+weights on the entire rest of each segment, since any initial part
+of degree at most $A$ has length less than $al$. Shifting the start
+by one arrow leaves an overlap of $6l$ arrows of composite degree
+at least $2^6>24$. Uniqueness forces agreement there, and these
+segments cover a full tail. Applying the branch-value observation
+at each level to a sufficiently long composite now gives the
+field-degree bound by \eqref{eq:mono-marks}.
+\end{proof}
+
+
+\section{Flat entire curves and elliptic parametrizations}\label{sec:flat}
+
+The analytic argument in this section uses no postcritical finiteness.
+We first study a probability measure on entire curves. At a typical
+point of the plane there may be several parametrized curves through
+that point. We will use the conditional distribution of their speeds
+and then analyze intersections of the corresponding local graphs.
+
+\subsection{A stationary law on entire curves}
+
+Fix an embedding into $\mathbf C$ whenever the endomorphism is
+defined over a number field. On $X=\mathbf P^2(\mathbf C)$ use the
+Fubini--Study form $\omega$ with integral one on a line. Use
+$dd^c=(\sqrt{-1}/\pi)\partial\bar\partial$ and denote ordinary
+Euclidean area on $\mathbf C$ by $dA$. The Green current and the
+equilibrium measure of $f$ are
+\[
+ T=\omega+dd^c g,\qquad f^*T=dT,\qquad \mu=T\wedge T ,
+\]
+with $g$ continuous. We use the classical facts that $\mu$ is an
+ergodic invariant probability, gives no mass to pluripolar sets and
+satisfies $f^*\mu=d^2\mu$ with multiplicities. These facts and the
+integrability of quasi-plurisubharmonic functions against $\mu$ belong
+to the standard theory of holomorphic endomorphisms of projective
+space, see Dinh and Sibony,
+\href{https://arxiv.org/abs/0810.0811}{\emph{Dynamics in several
+complex variables: endomorphisms of projective spaces and
+polynomial-like mappings}}. We use derivatives with norms induced
+by $\omega$ and $dA$, so that $\phi^*\omega=\|\phi'\|^2dA$.
+
+Give $\operatorname{Hol}(\mathbf C,X)$ the topology of uniform
+convergence on compact subsets. Define
+\[
+ (\sigma_t\phi)(z)=\phi(z+t),\qquad
+ (\Phi\phi)(z)=f(\phi(z/\sqrt d)).
+\]
+The pullback of $T$ is defined by composing its continuous local
+potentials with the holomorphic map.
+
+\begin{proposition}\label{prop:flat-law}
+Suppose a probability law $\mathbb P$ on entire curves is invariant
+under each $\sigma_t$ and under $\Phi$. Assume that $\phi^*T=dA$
+almost surely and that evaluation at zero has law $\mu$. Then $f$
+is a Latt\`es endomorphism.
+\end{proposition}
+
+\begin{lemma}\label{lem:flat-compact}
+The set of entire curves with $\phi^*T=dA$ is compact and has a
+common bound for the derivative on $\mathbf C$. More generally,
+if
+\[
+ \phi_j^*T=dA+dd^c b_j,\qquad
+ b_j\ \text{continuous},\qquad \|b_j\|_\infty\longrightarrow0 ,
+\]
+then every sequence with $j\to\infty$ has a subsequence converging
+to a curve with flat pullback. The derivative bounds hold uniformly
+for all sufficiently large $j$.
+\end{lemma}
+
+\begin{proof}
+The pullback condition passes to locally uniform limits by continuous
+local potentials. If a uniform bound fails, translate the source to
+put a point of arbitrarily large derivative at zero. Maximize
+$(1-|z|)\|\phi_j'(z)\|$ on the closed unit disc, at $a_j$, and put
+$L_j=\|\phi_j'(a_j)\|$. Then $(1-|a_j|)L_j\to\infty$. The maps
+\[
+ \psi_j(z)=\phi_j(a_j+z/L_j)
+\]
+have derivative of norm one at zero and at most two on the disc of
+radius $(1-|a_j|)L_j/2$. Compactness of $X$ and local holomorphic
+coordinates give a subsequential entire limit $\psi$ with derivative
+of norm one at zero. But $\psi^*T=0$ since the area term is divided
+by $L_j^2$ and the error potentials tend uniformly to zero. Thus
+$-g\circ\psi$ is bounded subharmonic with
+$dd^c(-g\circ\psi)=\psi^*\omega$. Liouville's theorem makes it
+constant, a contradiction. The derivative bound now gives the
+asserted compactness by Arzel\`a--Ascoli and a diagonal extraction.
+\end{proof}
+
+\subsection{The averaged current}
+
+For the rest of the proof of Proposition~\ref{prop:flat-law} let
+$\mathcal F=\operatorname{supp}\mathbb P$. It is compact by
+Lemma~\ref{lem:flat-compact}, consists of curves with flat pullback,
+is stable under translations, and satisfies $\Phi(\mathcal F)
+\subseteq\mathcal F$ by continuity and invariance. For a smooth
+$(1,1)$-form $\eta$ set
+\begin{equation}\label{eq:flat-mean}
+ M(\eta)=\mathbf E\left[\left.\frac{\phi^*\eta}{dA}\right|_{0}\right]
+       =\mathbf E\int_{\mathbf C}\chi\,\phi^*\eta ,
+\end{equation}
+where $\chi$ is any nonnegative smooth compactly supported function
+of integral one against $dA$. The second formula follows from
+translation invariance. This is a positive closed current. Indeed
+the expected pullback of any smooth one-form has constant
+coefficients by translation invariance, so integration by parts
+in the second formula gives zero on exact two-forms. All
+interchanges are justified by the common derivative bound on the
+support. By the first formula and evaluation at zero,
+\begin{equation}\label{eq:flat-trace}
+ M\wedge\omega\leq C\mu .
+\end{equation}
+
+If $S_1$ is a positive closed $(1,1)$-current with continuous
+potentials on an open set and $a$ is a smooth function compactly
+supported there, then
+\begin{equation}\label{eq:flat-wedge}
+ \int a\,M\wedge S_1
+  =\mathbf E\int_{\mathbf C}\chi\,(a\circ\phi)\,\phi^*S_1 .
+\end{equation}
+On the right the integrand is extended by zero outside the
+inverse image of the open set. To verify the formula first work
+in a coordinate chart and approximate a continuous potential by
+smooth functions uniformly on a compact neighborhood of
+$\operatorname{supp} a$. For smooth potentials the formula is
+\eqref{eq:flat-mean}. On the left use closedness of $M$ in the
+definition of the wedge product. On the right move $dd^c$ onto
+$\chi(a\circ\phi)$, whose derivatives on this compact parameter
+set are uniformly bounded by compactness and Cauchy estimates.
+A partition of unity gives the assertion. With $S_1=T$ the right
+side equals $\int a\,d\mu$ by flatness and translation invariance.
+Thus $M\wedge T=\mu$, and $M$ has mass one because $T$ is
+cohomologous to $\omega$.
+
+\subsection{The conditional law of the speed}
+
+Assume for contradiction that $f$ is not Latt\`es. The lower bound
+of Briend and Duval for both Lyapunov exponents of $\mu$ is
+$(\log d)/2$. If both exponents equal that bound, the characterization
+of \href{https://arxiv.org/pdf/math/0501034}{Berteloot and Dupont,
+Corollary~1} gives a Latt\`es endomorphism. Hence the larger
+exponent is strictly greater than $(\log d)/2$. Each curve in
+$\mathcal F$ is nonconstant, so its critical parameters are
+discrete. Averaging in the parameter and using translation
+invariance gives $\phi'(0)\ne0$ almost surely. For every
+$\phi\in\mathcal F$,
+\[
+ \|D_{\phi(0)}f^n\,\phi'(0)\|
+   =d^{n/2}\|(\Phi^n\phi)'(0)\|\leq C d^{n/2}.
+\]
+The forward Oseledets filtration exists at $\mu$-almost every point.
+The integrability needed for the derivative and its inverse away from
+the critical set follows from compactness and integrability of the
+logarithm of the Jacobian. Since evaluation has law $\mu$, the
+preceding nonzero vectors imply that the smaller exponent is exactly
+$(\log d)/2$. There is a unique slow complex line $L_x$ for almost
+every $x$, and $\phi'(0)$ lies in $L_{\phi(0)}$ almost surely.
+
+Choose a measurable unit vector $v_x$ on $L_x$, and put
+\[
+ x=\phi(0),\qquad r=\|\phi'(0)\|,\qquad
+ b(x)=\|D_x f\,v_x\|/\sqrt d .
+\]
+Both $r$ and $b(x)$ are almost surely positive. By $\Phi$-invariance,
+the law of $(x,r)$ is invariant under $(x,r)\mapsto(fx,b(x)r)$.
+Let $\lambda_x$ be a regular conditional law of $r$ given $x$,
+and define
+\[
+ c_s(x)=\int \exp(\sqrt{-1}s\log r)\,d\lambda_x(r)
+ \qquad (s\in\mathbf R).
+\]
+Conditional expectation first at $x$ and then at $fx$ gives
+\[
+ c_s(fx)=\mathbf E\left[
+     \exp(\sqrt{-1}s\log b(x))\,c_s(x)\,\middle|\,fx\right].
+\]
+The input and the output have the same $L^2(\mu)$ norm because the
+multiplier has modulus one and $f_*\mu=\mu$. Equality of norms
+for an orthogonal projection forces equality with the input itself.
+Taking a common full measure set for rational $s$, then using
+continuity and uniqueness of characteristic functions of $\log r$,
+gives
+\begin{equation}\label{eq:flat-speed}
+ \lambda_{fx}=(r\mapsto b(x)r)_*\lambda_x
+ \quad\text{for }\mu\text{-almost every }x .
+\end{equation}
+This also proves covariance of the second moments, which are finite
+by the derivative bound.
+
+In \eqref{eq:flat-mean} the current acts on forms by contraction
+with the positive tangent tensor $\Psi(x)$ against $\mu$, where
+\[
+ \Psi(x)=\left(\int r^2\,d\lambda_x(r)\right)v_xv_x^* .
+\]
+We use the Hermitian form convention in which contraction with
+$vv^*$ evaluates the form on a complex tangent vector $v$ with the
+area normalization above. Equivariance of the slow line and
+\eqref{eq:flat-speed} give
+\[
+ D_xf\,\Psi(x)\,(D_xf)^*=d\,\Psi(fx).
+\]
+On a domain of injectivity off the critical set, pullback transports
+this tangent tensor by the inverse differential and the underlying
+measure by pullback. Since $f^*\mu=d^2\mu$, the preceding identity
+yields $f^*M=dM$ there. Globally the positive closed pullback defined
+using plurisubharmonic potentials has mass $d$ by cohomology.
+The current $dM$ already has this entire mass off the critical set
+by \eqref{eq:flat-trace}. Positivity therefore gives the equality
+on all of $X$.
+
+\subsection{Identification with the Green current}
+
+Write $M=T+dd^c u$, taking $u$ to be the difference of a standard
+upper semicontinuous quasi-plurisubharmonic potential of $M$
+relative to $\omega$ and the continuous function $g$. The relation
+$f^*M=dM$ implies $u\circ f-du$ is a constant as a distribution.
+The equality of the corresponding local plurisubharmonic potentials
+up to continuous terms holds pointwise for their standard
+representatives, so after adding a constant we obtain
+$u\circ f=du$ everywhere. Since $u$ is bounded above, iteration
+implies $u\leq0$. It is finite $\mu$-almost everywhere because
+$\mu$ does not charge pluripolar sets. Its probability distribution
+is invariant under multiplication by $d>1$, hence concentrated at
+zero. Upper semicontinuity now forces $u=0$ on
+$\operatorname{supp}\mu$.
+
+The local potentials of $M$ are consequently finite at each point
+of $\operatorname{supp}\mu$, so the Lelong numbers there vanish.
+Outside this support $M$ vanishes by its trace bound
+\eqref{eq:flat-trace}. By
+\href{https://www.numdam.org/item/10.24033/bsmf.2446.pdf}{Guedj,
+\emph{Equidistribution towards the Green current}, Theorem~0.1 and
+Section~2.1}, a positive closed $(1,1)$-current of unit mass with
+zero Lelong numbers everywhere satisfies
+$d^{-n}(f^n)^*M\to T$ here. The invariant probability in that
+theorem can be taken to be $\mu$, since the logarithm of the
+Fubini--Study Jacobian is integrable against it. Each normalized
+pullback equals $M$, whence
+\begin{equation}\label{eq:flat-id}
+ M=T .
+\end{equation}
+
+
+\subsection{Local families of graphs and their intersection measures}
+
+At an immersed parameter of a curve of $\mathcal F$, translate the
+parameter to zero and take coordinates $(z,w)$ centered at its value
+so that the first projection is unramified on the chosen branch.
+In $\mathcal F$ take the local section $\Sigma$ specified by
+$z(\theta(0))=0$ near this curve. We have local product coordinates
+\[
+ (\theta,t)\longmapsto \sigma_t\theta,\qquad
+ \theta\in\Sigma,\quad t\in D
+\]
+for a small disc $D$ about zero. Indeed for a nearby curve $\psi$
+solve $z(\psi(-t))=0$ for the unique root close to zero. The root
+is simple, persists by Rouch\'e's theorem and depends continuously
+on the curve. This gives a continuous inverse, and shrinking the
+section and disc gives an open product neighborhood in $\mathcal F$.
+
+In this product the law is $dm(\theta)\,dA(t)$ for a finite
+transverse measure $m$ after shrinking. For each Borel subset of
+the section, the measure induced on the parameter disc is locally
+translation invariant by invariance under $\sigma_t$, hence a
+constant multiple of area. Evaluating on one smaller disc gives
+the measure $m$ and proves the product assertion on rectangles.
+Every nonempty open subset of the section has positive measure
+because the product neighborhood is in the support.
+
+Choose a smaller target bidisc $U$ and a smaller section so that
+the maps on these parameter discs are embeddings and give graphs
+\[
+ \Gamma_\theta=\{(z,w): w=h_\theta(z)\}
+\]
+over the same base disc in $U$. This is possible by univalence of
+the first projection on a slightly larger disc and continuity on
+its closure. The graphs stay strictly inside the vertical disc.
+For any Borel subset $A$ of this section the current on $U$
+\[
+ S_A=\int_A [\Gamma_\theta]\,dm(\theta)
+\]
+is positive closed and satisfies $S_A\leq M=T$. For a positive
+test form supported in $U$, restrict the first expectation in
+\eqref{eq:flat-mean} to the product neighborhood, then integrate
+in $t$. This gives at least its integral over the indicated graphs
+and proves the inequality.
+
+Both $S_A$ and $T-S_A$ have continuous local potentials. Indeed
+their plurisubharmonic potentials sum to a continuous potential
+of $T$ up to a pluriharmonic function. The equality holds for the
+upper semicontinuous representatives. Neither summand can be
+$-\infty$ at a point, and upper semicontinuity of each makes
+the other lower semicontinuous. A local potential for $S_A$ is
+\[
+ p_A(z,w)=\int_A\log|w-h_\theta(z)|\,dm(\theta).
+\]
+The graph functions are uniformly bounded, and the absolute
+integrals of these logarithms over compact subbidiscs are uniformly
+bounded by integration first in $w$. Fubini and the
+Poincar\'e--Lelong formula therefore give the claimed potential.
+The integral is its plurisubharmonic representative, as follows
+also by decreasing truncations of the logarithm. It is continuous
+by the preceding argument. In particular a fixed graph cannot
+occur on a subset of the section of positive measure, since the
+potential would be $-\infty$ on that graph.
+
+For any $\alpha\in\mathcal F$ we obtain on $\alpha^{-1}(U)$
+\begin{equation}\label{eq:flat-graph}
+ \alpha^* S_A
+ =\int_A [\,\alpha^{-1}\Gamma_\theta\,]\,dm(\theta)
+ \ \leq\ \alpha^*T=dA .
+\end{equation}
+The bracket denotes the divisor on the parameter domain, with
+multiplicities. Compose the continuous potential $p_A$ with $\alpha$
+and apply the one-variable Poincar\'e--Lelong formula.
+On compact subsets the logarithms are uniformly bounded above,
+and finiteness and continuity of the integrated potential give
+local integrability of their negative parts after integration in
+$\theta$. Identically vanishing differences on any component
+form a null family, by finiteness of the potential at one point
+of that component. There are only countably many components.
+These observations justify Fubini and the divisor formula even
+for a fixed support curve.
+
+There exists an isolated intersection of two immersed branches
+from $\mathcal F$. Indeed take a nonempty section and the current
+$S_\Sigma$. The measure $T\wedge S_\Sigma$ has positive mass
+locally near an interior point of the reference graph. To see this,
+integrate a nonnegative test function positive there against the
+restrictions of $T$ to the graphs. The interchange follows by
+uniform approximation of a potential of $T$ and integration by
+parts on the graphs. Each nearby graph contributes positive mass
+by flatness in its own parameter, and a neighborhood in the
+section has positive measure. On the other hand, by
+\eqref{eq:flat-id} and \eqref{eq:flat-wedge} the same integral
+is an average of pullbacks $\alpha^*S_\Sigma$ against the
+parameter cutoff. By \eqref{eq:flat-graph} these come from
+isolated intersections, and the discrete critical parameters of
+$\alpha$ contribute no mass to the averaged divisor on that
+parameter plane. This gives the asserted immersed pair.
+
+No such intersection can be transverse. Otherwise use a common
+first projection noncritical on both branches and two product
+neighborhoods so small that each pair of nearby graphs still
+intersects transversely at a unique point in the chosen disc.
+The pushforward of the product of the two transverse measures
+by the intersection map is nonzero. For a fixed first graph the
+distribution of that intersection in its original parameter is
+dominated by $dA$ by \eqref{eq:flat-graph} for the second family.
+The same holds with the families exchanged. In each product
+neighborhood almost every pair $(\theta,t)$ for $dm\,dA$ has
+$\theta'(t)$ tangent to the slow line at $\theta(t)$, by the
+almost sure assertion at parameter zero applied to $\sigma_t\theta$.
+We require here also that $\theta(t)$ belong to the full measure
+set on which the slow line is defined. Fubini and the two domination
+inequalities therefore show that for almost every intersecting pair
+both tangents agree with the same slow line at the intersection.
+This contradicts transversality.
+
+
+\subsection{Excluding persistent tangencies}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:flat-law}]
+Among all isolated intersections of immersed branches of curves in
+$\mathcal F$, choose one of smallest multiplicity $\ell$. We have
+proved existence and $\ell\geq2$. Write the corresponding graphs
+as $h,g_0$ using a first projection noncritical on the branches.
+Choose a closed base disc on which their only intersection is
+interior and shrink both product neighborhoods. By Rouch\'e's
+theorem every pair of graphs in the two sections has total
+intersection multiplicity $\ell$ in this disc, with all intersections
+in a smaller concentric disc. They cannot agree identically by
+the boundary estimate in Rouch\'e's theorem. Minimality of $\ell$
+implies there is exactly one intersection, of multiplicity $\ell$.
+
+Choose a compact subset $B_1$ of the second section of positive
+transverse measure $m_2(B_1)$. Denote its graphs by $g$, allowing
+the parameter of the section to label them. Their intersection
+coordinates $z(g)$ with $h$ vary continuously by uniqueness and
+compact containment. The compact set $E=\{z(g):g\in B_1\}$ has
+positive area. Indeed the intersection divisor on the parameter
+disc of the first graph, averaged over $B_1$, has mass
+$\ell m_2(B_1)>0$ on the parameters corresponding to $E$ and
+is dominated by area by \eqref{eq:flat-graph}. The change to the
+$z$ coordinate is biholomorphic there. The first section has full
+support for its transverse measure and no fixed graph has positive
+measure. Hence there exist graphs $h_j$ different from $h$
+converging to it uniformly on compact sets, with all derivatives.
+
+Put
+\[
+ u_j=(h_j-h)^{(\ell-2)},\qquad
+ v_g=(g-h)^{(\ell-2)},
+\]
+where the superscript denotes differentiation. For $z=z(g)$ and
+the intersection coordinate $z_j$ of $h_j$ with $g$, the function
+$v_g$ has a double zero at $z$, and $v_g-u_j$ has a double zero
+at $z_j$. The discs and sections above may be chosen from the
+start so small that all values of $v_g''$ on the closed disc lie
+in a common closed complex disc avoiding zero, since
+$(g_0-h)^{(\ell)}$ is nonzero at the chosen intersection.
+Convexity of this disc and integration along a line segment yield
+uniform constants $c,C>0$ such that
+\[
+ c|z_j-z|\leq |v_g'(z_j)|\leq C|z_j-z|,\qquad
+ |v_g(z_j)|\leq C|z_j-z|^2 .
+\]
+In fact the difference quotient for $v_g'$ is the average of
+$v_g''$ on that segment. Since $u_j$ and $u_j'$ agree with
+$v_g$ and $v_g'$ at $z_j$, and $\sup|u_j''|\to0$, Taylor's
+formula gives for all large $j$
+\[
+ |u_j'(z)|\geq(c/2)|z_j-z|,\qquad
+ |u_j(z)|\leq C'|z_j-z|^2 .
+\]
+The function $u_j$ is not identically zero. Otherwise the first
+inequality forces $z_j=z$, and $h_j-h$ has a zero of order at
+least $\ell$ there while its $(\ell-2)$-th derivative vanishes
+identically. This forces $h_j=h$, including when $\ell=2$.
+
+It follows that $|u_j|\leq C''|u_j'|^2$ throughout $E$, with a
+single constant independent of $j$. For a nonzero holomorphic
+function $u$ one has the distributional identity
+$\Delta|u|=|u'|^2/|u|$ for the real Euclidean Laplacian.
+It follows by direct differentiation off the zeros. Near a zero
+of order $s\geq1$ the right side is $O(|z-z_0|^{s-2})$ and
+the boundary terms on a circle of radius $\epsilon$ in integration
+by parts are $O(\epsilon^s)$, so no point mass occurs. Choose
+$\rho\geq0$ smooth with compact support in the base disc and
+equal to one near $E$. Ignoring isolated zeros, which have zero
+area, gives
+\[
+ 0<\frac{\operatorname{area}(E)}{C''}
+ \leq \int \rho\,\frac{|u_j'|^2}{|u_j|}\,dA
+ =\int |u_j|\Delta\rho\,dA\longrightarrow0 .
+\]
+The contradiction excludes the assumption that $f$ is not Latt\`es
+and proves the proposition.
+\end{proof}
+
+
+\subsection{The law supplied by elliptic parametrizations}
+
+\begin{proposition}\label{prop:flat-lattes}
+Let $f$ be defined over a number field and let $C_i$ be pairwise
+distinct geometrically integral plane curves defined over one
+number field, with $f(C_i)=C_{i-1}$. Suppose there are complex
+elliptic curves $A_i$, affine isogenies $p_i:A_i\to A_{i-1}$
+and nonconstant morphisms $v_i:A_i\to X$ with images $C_i$
+such that
+\[
+ f\circ v_i=v_{i-1}\circ p_i .
+\]
+Then $f$ is a Latt\`es endomorphism. There is no field of definition
+requirement on the parametrizations or on the affine isogenies.
+\end{proposition}
+
+\begin{proof}
+Set $n_i=\deg v_i^*\mathcal O(1)$ and
+$P_i=p_1\circ\cdots\circ p_i$. Represent each $A_i$ as a
+quotient of $\mathbf C$ by a lattice of covolume one and write
+$dA_i$ for its Haar area. The linear coefficient of $p_i$ has
+squared modulus
+\[
+ \deg p_i=d n_i/n_{i-1}.
+\]
+On $A_0$ write $v_0^*T=n_0 dA_0+dd^c b$ with $b$ continuous.
+Indeed $v_0^*\omega-n_0dA_0$ is a smooth form of integral zero
+and has a smooth potential, to which we add $g\circ v_0$.
+Pulling back by $P_i$ and using $f^*T=dT$ gives
+\begin{equation}\label{eq:flat-torus}
+ v_i^*T=n_i dA_i+d^{-i}dd^c(b\circ P_i).
+\end{equation}
+
+Choose a Haar point $t$ of $A_i$ and an independent uniform unit
+complex number $\zeta$. Let $\mathbb P_i$ be the law of
+\[
+ \phi(z)=v_i(t+\zeta z/\sqrt{n_i}) .
+\]
+It is translation invariant since for fixed $\zeta$ any parameter
+translation translates the Haar point. Also
+$\Phi_*\mathbb P_i=\mathbb P_{i-1}$ for $i\geq1$, because $p_i$
+pushes Haar probability to Haar probability and its linear
+coefficient divided by $\sqrt{d n_i}$ has modulus
+$1/\sqrt{n_{i-1}}$. By \eqref{eq:flat-torus} the pullback
+$\phi^*T$ is $dA$ plus $dd^c$ of a continuous function of norm
+at most $d^{-i}\|b\|_\infty$. Lemma~\ref{lem:flat-compact} gives
+a common compact set containing the supports of all these laws.
+Indeed each fixed-index family is compact by its compact parameter
+space, and every sequence with indices tending to infinity admits
+a subsequence converging to a flat curve.
+
+We next identify the law of the starting point in the limit.
+Equip $\mathcal O(1)$ with the canonical semipositive adelic
+metric for $f$, whose curvature at the chosen complex embedding is
+$T$. Use the normalized subvariety height, dividing the arithmetic
+intersection number by $(\dim Y+1)\deg Y$ and by the field
+normalization. The projection formula and $f^*\overline{\mathcal O(1)}
+=\overline{\mathcal O(1)}^{\otimes d}$ give
+\[
+ \widehat h_f(C_i)=d^{-i}\widehat h_f(C_0),\qquad
+ \widehat h_f(X)=0 .
+\]
+Canonical heights of subvarieties are nonnegative, for instance
+by comparison with the standard height and iteration of this
+projection formula. Distinct plane curves form a generic sequence,
+since a proper closed subset contains at most finitely many of them.
+Thus these are generic small subvarieties and all hypotheses of
+\href{https://arxiv.org/pdf/math/0612424}{Yuan,
+\emph{Big line bundles over arithmetic varieties}, Theorem~3.6
+and Section~3.5} hold. At our complex place this gives
+\[
+ \frac{(v_i)_*v_i^*T}{n_i}
+   =\frac{[C_i]\wedge T}{m_i}\ \longrightarrow\ \mu .
+\]
+The equality follows by the projection formula for the continuous
+potentials, or by smooth approximation on the normalization, since
+the degree of $v_i$ onto its image cancels. Equidistribution is
+applied only to the curves $C_i$ over the fixed number field.
+
+For every smooth test function $h$ on $X$, \eqref{eq:flat-torus}
+and integration by parts give
+\[
+ \int h\,d\left(\frac{(v_i)_*v_i^*T}{n_i}-(v_i)_*dA_i\right)
+ =\frac{d^{-i}}{n_i}\int_{A_i}(b\circ P_i)v_i^*dd^c h
+ =O_h(d^{-i}),
+\]
+since $-C_h\omega\leq dd^ch\leq C_h\omega$ and
+$\int_{A_i}v_i^*\omega=n_i$. Therefore the evaluation laws
+$(v_i)_*dA_i$ also converge to $\mu$.
+
+Finally take a weak subsequential limit of
+$N^{-1}\sum_{i=1}^N\mathbb P_i$ on the common compact set.
+It is translation invariant. It is $\Phi$-invariant since applying
+$\Phi$ changes the average by $(\mathbb P_0-\mathbb P_N)/N$.
+Every neighborhood of the compact set of flat curves contains the
+supports of all sufficiently late laws by the compactness lemma,
+so the limit is concentrated on flat curves. Evaluation at zero
+is continuous and its limiting law is $\mu$. Proposition
+\ref{prop:flat-law} gives the conclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:flat-lift}
+For a backward chain of distinct plane curves as above, either of
+the following conditions on a tail forces $f$ to be Latt\`es.
+\begin{enumerate}
+\item The normalizations have genus one.
+\item The normalizations have genus zero and admit compatible
+parabolic weights, all of which are finite.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In the first case all arrows are unramified by Riemann--Hurwitz.
+After choosing origins they are affine isogenies, so use the
+normalization maps in Proposition~\ref{prop:flat-lattes}.
+
+In the second case reindex the tail from zero. Its possible
+signatures are the first four in \eqref{eq:mono-signature}.
+On the initial sphere send a positive loop about a point of
+weight $w>1$ to $1/w$ in $\mathbf Q/\mathbf Z$. The sum of
+these reciprocals is the number of marked points minus two, an
+integer. The defining relation of the punctured sphere is thus
+satisfied. Take the corresponding connected covering for the
+kernel of the homomorphism to its finite cyclic image. Its smooth
+completion $\pi_0:A_0\to E_0$ has local degree exactly the
+prescribed weight at every point above a marking. By
+Riemann--Hurwitz and the sum defining a parabolic weight, $A_0$
+has genus one.
+
+Inductively normalize $A_{i-1}\times_{E_{i-1}}E_i$ and choose
+any connected component $A_i$. Both projections are surjective
+finite maps, since the original maps of smooth curves are finite
+flat. If $P\in E_i$ has image of weight $w$ and $u_i$ has local
+degree $e$ there, then $e\mid w$ by compatibility. In local
+parameters the fibre product has equation $x^w=y^e$, where $x$
+is on $A_{i-1}$ and $y$ on $E_i$. On each normalized branch
+$x$ is a parameter and $y$ is a root of unity times $x^{w/e}$.
+Consequently $p_i:A_i\to A_{i-1}$ is unramified, making $A_i$
+elliptic, and $\pi_i:A_i\to E_i$ has all required local degrees
+$w/e=w_i(P)$. This proves the induction, including at unmarked
+points. The maps $v_i=\nu_i\circ\pi_i$ satisfy the required
+commutation relations and Proposition~\ref{prop:flat-lattes}
+applies.
+\end{proof}
+
+
+
+\section{Power parametrizations and sparse coordinates}\label{sec:toric}
+
+We treat the two signatures with infinite weights. The point of the arithmetic estimate below is that changing a parameter by an algebraic number of arbitrarily large degree is harmless. The number of monomials, rather than the heights of separate coefficients, is the relevant quantity.
+
+\begin{proposition}\label{prop:toric-exclusion}
+Let $f$ be a plane endomorphism of degree $d\ge2$ over a number field. Suppose that nonconstant maps $v_i:\mathbf P^1\to C_i\subset\mathbf P^2$ over $\overline{\mathbf Q}$ have degrees onto their images bounded by $b$ and satisfy
+\begin{equation}\label{eq:powers}
+ f v_i(z)=v_{i-1}(a_i z^{e_i}),\qquad a_i\ne0,\quad 1\le e_i\le E
+\end{equation}
+for a fixed $E$. Then $\deg C_i$ cannot tend to infinity.
+\end{proposition}
+
+Put $n_i=\deg v_i^*\mathcal O(1)$ and $Q_i=\prod_{j=1}^i e_j$. We have
+\[
+ m_i\le n_i\le b m_i,\qquad d n_i=e_i n_{i-1},\qquad d^i n_i=Q_i n_0.
+\]
+Use homogeneous lifts $F$ of $f$ and $V_i$ of $v_i$ without base points. Write their latter triples in affine notation as
+\[
+ V_i(z)=\sum_{k\in S_i} A_{ik}z^k,\qquad
+ A_{ik}\in\overline{\mathbf Q}^{\,3}\setminus\{0\}.
+\]
+Here $S_i$ denotes the union of the three exponent supports in this section. It contains $0$ and $n_i$ by absence of base points at zero and infinity. The positive greatest common divisor of its nonzero elements is at most $b$: a common divisor $r$ gives a factorization through $z\mapsto z^r$.
+
+\subsection{The arithmetic bound}
+\begin{lemma}\label{lem:sparse}
+The numbers $\#S_i$ are bounded independently of $i$.
+\end{lemma}
+\begin{proof}
+Fix a number field containing the coefficients of $F,V_0$. At each place $v$ use the maximum norm, extended to a completed algebraic closure. The escape-rate function
+\[
+ G_v(x)=\lim_{j\to\infty}d^{-j}\log\|F^j(x)\|_v,\qquad x\ne0,
+\]
+satisfies $G_v(Fx)=dG_v(x)$ and $|G_v(x)-\log\|x\|_v|\le c_v$ with $c_v\ge0$ zero outside a finite set. Indeed the upper bound for $\|F(x)\|_v/\|x\|_v^d$ follows from the coefficients. A lower bound follows by writing powers of each coordinate in the homogeneous ideal generated by the entries of $F$ and estimating the coefficients in these identities. Both bounds are one at all places of good integral reduction outside a fixed finite set. The telescoping sum gives the asserted estimate uniformly over extensions.
+
+Iterating \eqref{eq:powers} gives
+\[
+ F^i(V_i(z))=\lambda_i V_0(c_i' z^{Q_i})
+\]
+with $\lambda_i,c_i'\in\overline{\mathbf Q}^{\,*}$. The multiplier is constant since the two base-point-free triples of the same homogeneous degree give the same morphism. Choose $\beta_i^{Q_i}=1/c_i'$ and $\gamma_i^{d^i}=1/\lambda_i$. For $W_i(z)=\gamma_i V_i(\beta_i z)$ we have
+\[
+ F^i(W_i(z))=V_0(z^{Q_i}).
+\]
+On $|z|_v=1$ this implies
+\[
+ \log\|W_i(z)\|_v\le c_v+d^{-i}G_v(V_0(z^{Q_i}))\le B_v
+\]
+for constants $B_v\ge0$ depending only on the initial data, zero at almost all places. The same bounds work above $v$ in every extension, since the upper estimate for $V_0$ uses only its coefficients.
+
+Fix a nonzero coordinate of $W_i$ and let $b_1,\ldots,b_N$ be its nonzero coefficients. Work in any number field containing all the data at this level. Write $\delta_v$ for the local degrees divided by the absolute degree, using absolute values extending the usual normalized ones on $\mathbf Q$. Write $\|b\|_{2,v}$ for the Euclidean norm at infinity and the maximum norm elsewhere. Parseval's identity at infinity and the Gauss norm formula at finite places give $\log\|b\|_{2,v}\le B_v$. At a finite place one may take the supremum on the unit circle in the completed algebraic closure, whose residue field is infinite. By the arithmetic-geometric mean inequality at infinity and the product formula,
+\[
+ \begin{aligned}
+ B:=\sum_v\delta_v B_v
+ &\ge\sum_v\delta_v\log\|b\|_{2,v}\\
+ &\ge \tfrac12\log N+\frac1N\sum_{j=1}^N\sum_v\delta_v\log|b_j|_v
+ =\tfrac12\log N .
+ \end{aligned}
+\]
+The weights at infinity sum to one and $B$ does not change upon extending the field. Rescaling preserves all supports. Thus $\#S_i\le3\exp(2B)$.
+\end{proof}
+
+\subsection{The rank of stabilized exponent relations}
+Fix an integer $L$ bounding the supports as in Lemma~\ref{lem:sparse}. Assume for contradiction that $n_i\to\infty$. We record precisely the passage to an exponent lattice. Ordinary limits of normalized real exponents would lose information about equality of monomials.
+
+Take any sequence $j_\ell\to\infty$. For each fixed offset $t\ge0$, order the elements of $S_{j_\ell+t}$ increasingly. Pass to a diagonal subsequence on which, for every such $t$, the sizes, the three coordinate support patterns and the successive degrees $e_{j_\ell+t+1}$ are eventually constant. We also make the truth value of every rational linear relation among any finitely many of these indexed exponent sequences eventually constant. This is possible since the choices are finite at each stage and the list of relations is countable. In the rational vector space of sequences modulo eventual equality denote the exponent set in row $t$ by $\mathcal S_t$, and its convex hull in the associated real vector space by $P_t$. Each finite collection of rows lies in a finite dimensional space. The rank of row zero is at least two. Otherwise every entry is a fixed rational multiple of its largest entry. Clearing the finitely many denominators would force the greatest common divisor to grow without bound.
+
+For a fixed $t$ let $Q$ be the eventual product of the $t$ successive degrees. For all sufficiently large $\ell$ the polynomial identity
+\begin{equation}\label{eq:group-algebra}
+ F^t(V_{j_\ell+t}(z))=\lambda V_{j_\ell}(c z^Q)
+\end{equation}
+holds also in the group algebra over $\mathbf C$ of the lattice generated by $\mathcal S_0,\mathcal S_t$, with exponents replaced by their sequence classes. Here $c,\lambda$ and all vector coefficients are the actual values for this $\ell$. Indeed the expansion involves only finitely many possible coincidences of sums of $d^t$ entries with each other or with entries multiplied by $Q$. They all have stabilized. The convex hull of the union of the supports on the left is $d^tP_t$. Every vertex survives because the vector coefficient at that vertex before applying $F^t$ is nonzero and $F^t$ has no projective base point. Thus
+\begin{equation}\label{eq:polytope}
+ d^tP_t=QP_0 .
+\end{equation}
+In particular all rows span the same rational vector space of dimension $r$.
+
+\begin{lemma}\label{lem:rank}
+The common dimension $r$ is two.
+\end{lemma}
+\begin{proof}
+Fix $t$ with $d^t>L$ and take $\ell$ sufficiently large in \eqref{eq:group-algebra}. For any face of $P_0$, take the corresponding face of $P_t$ under \eqref{eq:polytope}, including the whole polytope as a face. Keeping the terms on the faces gives the same identity for the face triples. This follows by exposing the faces by a linear functional and using homogeneity.
+
+A nonzero Laurent polynomial with at most $L$ terms has order at most $L-1$ at every point of the torus. Restrict to a one-parameter subgroup translated through the point, in a direction pairing distinctly with the exponents. Vanishing of the first $L$ Taylor coefficients would contradict the Vandermonde determinant for the distinct pairings, using logarithmic differentiation. Consequently a common zero of the right-hand face triple would be impossible. At such a point the inner triple on the left would vanish by base-point-freeness of $F^t$, so all left-hand entries would vanish to order at least $d^t$, while some right-hand entry is nonzero as a Laurent polynomial of at most $L$ terms.
+
+This also excludes common zeros of the original row-zero face triple on the torus of the lattice generated by $\mathcal S_0$. Indeed multiplication of each coefficient by $c$ raised to its actual exponent is a torus translation. For sufficiently large $\ell$, evaluation at the actual exponents defines a homomorphism on that lattice, since a finite basis of the integral relations has stabilized. Restriction from the common torus to the row-zero torus and the $Q$-th power map are both surjective over $\mathbf C$.
+
+Use the normal projective toric variety of the full-dimensional lattice polytope $P_0$ in its own lattice. Its ample line bundle has sections indexed by lattice points of $P_0$. The three row-zero polynomials give sections of this bundle without a common zero: on each orbit, up to a common local trivialization, only the corresponding face terms survive, and the dense torus maps onto that orbit by acting on a chosen point of the orbit. We have therefore obtained a morphism to $\mathbf P^2$ pulling the hyperplane bundle back to an ample bundle. It contracts no curve and is finite onto its image. Hence $r\le2$, proving the lemma.
+\end{proof}
+
+\subsection{Returning to the integer supports}
+For a positive integer $R$ and an ordered row $S_i=\{0,s_1,\ldots,s_h\}$, define $L_i(R)$ to be the quotient of $\mathbf Q^h$ by the span of the integer relations
+\[
+ \sum_{j=1}^h a_j s_j=0,\qquad \max_j|a_j|\le R.
+\]
+We retain the labels of the standard basis vectors in the quotient, along with the origin. Evaluation at the actual exponents defines a linear functional on $L_i(R)$.
+
+There is a fixed $R$ for which $\dim L_i(R)\le2$ for all sufficiently large $i$. Otherwise choose counterexamples with $R$ and $i$ both tending to infinity and apply Lemma~\ref{lem:rank} to this sequence. A finite basis of the relations in the limiting rank-two row consists of fixed rational relations. Clear denominators. Eventually each of these integer relations occurs in the corresponding truncation, a contradiction. For fixed $R$ there are only finitely many relation subspaces and labeled configurations because $h\le L-1$. The cases of rank one would thus have $n_i/\gcd(S_i)$ bounded. Rank zero is impossible because $n_i>0$. On a tail all the truncated ranks are two.
+
+Let $T_i$ consist of the actual exponent labels of the vertices of the convex hull in $L_i(R)\otimes\mathbf R$. We claim that on a tail
+\begin{equation}\label{eq:vertices}
+ d T_i=e_i T_{i-1}.
+\end{equation}
+If there are infinitely many failures, start a limiting sequence at their preceding levels. Fix the two adjacent truncation types on a subsequence. Each of the resulting two rank-two truncated spaces surjects onto the corresponding limit span. The latter has rank two by Lemma~\ref{lem:rank}, so the maps are isomorphisms preserving labeled vertices. Equation \eqref{eq:polytope} for $t=1$ identifies the scaled vertex sets. Each equality of exponents given by this identification holds eventually along the subsequence by construction. They therefore hold simultaneously at all sufficiently late indices of the subsequence, which contradicts the assumed failures.
+
+The vertices span $L_i(R)$, so for each of the finitely many types one can choose a common denominator and express the scaled classes of all exponents as integral combinations of vertices. Let $D$ be a positive integer that works for every type. Writing $g_i=\gcd(T_i)$, evaluation gives $g_i\mid D\gcd(S_i)$, so $g_i\le Db$. But \eqref{eq:vertices} gives $d g_i=e_i g_{i-1}$, and the same recurrence holds for $n_i$. Thus $n_i/g_i$ is constant on a tail, contrary to $n_i\to\infty$. This proves Proposition~\ref{prop:toric-exclusion}.
+
+\begin{corollary}\label{cor:toric-lift}
+A rational tail as in Proposition~\ref{prop:mono-tail} with at least one infinite weight cannot occur.
+\end{corollary}
+\begin{proof}
+Under compatibility, the set of infinite marks at each level is the full preimage of the set at the preceding level. After truncation their number is constant at one or two. All marked points are algebraic: the weights are recovered from the ramification of a sufficiently high degree composite, as in Section~\ref{sec:mono}. If there are two infinite marks, send them to $0,\infty$ at each level. The arrows are constants times signed powers. Reversing coordinates at successive levels if necessary makes each exponent positive.
+
+If there is one infinite mark, there are two weight-two marks. Take the double cover of each parameter line branched at its two weight-two marks, which is again a projective line. To lift an arrow, normalize its fibre product with the preceding double cover. The local index of the resulting double cover on the new parameter line is $2/\gcd(2,e)$ over a weight-two target point of local degree $e$. This is two precisely at the two new weight-two marks by compatibility. The fibre product is therefore connected and is the designated double cover. Away from the preimages of the infinite marks, the map between the double covers is \'etale. This follows from the local equations at a weight-two mark and compatibility at all other finite weights. The preimage of the infinite mark consists of two points at each level. Consequently the arrows between the double covers are constants times signed powers, and their degrees equal $e_i$ by comparing the two composites to the original target line. The parametrizations of the plane curves have degree two onto their images and are defined over $\overline{\mathbf Q}$. Both cases now contradict Proposition~\ref{prop:toric-exclusion}.
+\end{proof}
+
+
+
+
+\section{Proof of the uniformity theorem}\label{sec:end}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If the conclusion fails, Proposition~\ref{prop:criterion} supplies a pairwise distinct backward chain defined over $K$ with infinitely many $K$-points on each member and $m_i\to\infty$. Its normalizations have genus at most one. By Section~\ref{sec:pencil} and Proposition~\ref{prop:web}, the map is PCF and no positive iterate preserves a web. We may remove the finitely many terms contained in the postcritical divisor.
+
+If a normalization has genus one, all subsequent arrows are \'etale between elliptic curves. After choosing origins they are affine isogenies. Proposition~\ref{prop:flat-lattes} then makes $f$ a Latt\`es map. The torus in its finite quotient description is projective, since the pullback of the hyperplane bundle is ample. This contradicts Proposition~\ref{prop:abelian}.
+
+It remains to consider rational normalizations. Theorem~\ref{thm:hb-exclusion} excludes a map to a curve of genus at least two on any of the recurrent surfaces of ordered tuples. Consequently Proposition~\ref{prop:mono-tail} applies and supplies weights on a whole tail. If all weights are finite, Corollary~\ref{cor:flat-lift} gives the elliptic obstruction. If a weight is infinite, its preimages retain infinite weight. On a tail their number is constant, equal to one or two. Corollary~\ref{cor:toric-lift} and Proposition~\ref{prop:toric-exclusion} exclude both possibilities. The alternatives exhaust the parabolic signatures.
+
+Thus the sequence of subsets $S_n$ takes only finitely many values. Choose $M$ and $P>0$ with $S_M=S_{M+P}$. Applying inverse image on $\mathbf P^2(K)$ a further $j$ times gives $S_{M+j}=S_{M+P+j}$ for every $j\ge0$. This last step uses the original $f$ even if iterates were used to exclude the chain. It gives exactly the two simultaneous quantifiers in the theorem.
+\end{proof}
+
+\begin{corollary}[Stabilization for invariant targets]
+If $f(Y)\subseteq Y$, there is an integer $M$ such that
+\[
+ \bigcup_{n\ge0}(f^n)^{-1}(Y)(K)=(f^M)^{-1}(Y)(K).
+\]
+\end{corollary}
+\begin{proof}
+The sets $S_n$ are increasing. The equality $S_M=S_{M+P}$ forces equality at every intervening step, hence at all later steps.
+\end{proof}
+
+\paragraph{Scope.}
+The argument gives no algorithm for $M$ or $P$. The use of rational points over a single number field enters twice, first through the geometry of the normalizations and later through reduction of a tower over a fixed residue field. In particular an infinite set of points of bounded field degree on a curve would not justify the application of Faltings' theorem in Section~\ref{sec:curves}.
+
+\paragraph{Preparation of the manuscript.}
+OpenAI Codex was used extensively in developing the arguments, checking intermediate steps, locating references and drafting the text. This proof has not been independently refereed or formally verified.
+
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{BD} F. Berteloot and C. Dupont,
+\emph{Une caract\'erisation des endomorphismes de Latt\`es par leur mesure de Green},
+\href{https://arxiv.org/abs/math/0501034}{arXiv:math/0501034}.
+\bibitem{CMZ} P. Cascini, S. Meng and D.-Q. Zhang,
+\emph{Polarized endomorphisms of normal projective threefolds in arbitrary characteristic},
+\href{https://arxiv.org/abs/1710.01903}{arXiv:1710.01903}.
+\bibitem{Falt} G. Faltings,
+\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366.
+\bibitem{FJ} C. Favre and M. Jonsson,
+\emph{Brolin's theorem for curves in two complex dimensions},
+\href{https://doi.org/10.5802/aif.1985}{Ann. Inst. Fourier \textbf{53} (2003), 1461--1501}.
+\bibitem{FP} C. Favre and J. V. Pereira,
+\emph{Foliations invariant by rational maps},
+\href{https://www.cmls.polytechnique.fr/perso/favre/ratfol6.pdf}{author's version}, Theorem C.
+\bibitem{FPweb} C. Favre and J. V. Pereira,
+\emph{Webs invariant by rational maps on surfaces},
+\href{https://arxiv.org/abs/1410.3133}{arXiv:1410.3133}.
+\bibitem{Goe} D. Goel,
+\emph{Pakovich's conjecture solved: Two chaotic maps whose orbits keep meeting share a common iterate},
+\href{https://hexagonmath.org/pdf/2612.03303v2}{Hexagon 2612.03303v2} (2026).
+\bibitem{Guedj} V. Guedj,
+\emph{Equidistribution towards the Green current},
+\href{https://doi.org/10.24033/bsmf.2446}{Bull. Soc. Math. France \textbf{131} (2003), 359--372}.
+\bibitem{HJ} K. He and W. Jian,
+\emph{Dynamical Mordell--Lang on surfaces in characteristic zero},
+\href{https://hexagonmath.org/pdf/2612.05243v1}{Hexagon 2612.05243v1} (2026).
+\bibitem{LM} Y. Luo and S. Meng,
+\emph{Log Calabi--Yau structure for endomorphisms on $\mathbf P^n$},
+\href{https://arxiv.org/abs/2608.02114v1}{arXiv:2608.02114v1} (2026).
+\bibitem{MS} Y. Matsuzawa and K. Sano,
+\emph{On preimages question},
+\href{https://arxiv.org/abs/2311.02906}{arXiv:2311.02906} (2023).
+\bibitem{Sil} J. H. Silverman, \emph{The Arithmetic of Dynamical Systems},
+Graduate Texts in Mathematics 241, Springer, 2007.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
+Tags \href{https://stacks.math.columbia.edu/tag/0EYG}{0EYG},
+\href{https://stacks.math.columbia.edu/tag/0BMB}{0BMB} and
+\href{https://stacks.math.columbia.edu/tag/03H0}{03H0}.
+\bibitem{SXH} X. Sun, X. Xia and R. Hu,
+\emph{Dynamical Mordell--Lang for quasi-projective surfaces and rational self-maps},
+\href{https://github.com/feixukeji/dynamical-mordell-lang}{GitHub manuscript}, consulted 31 December 2026.
+\bibitem{Yas} E. Yasinsky, \emph{The Jordan constant for Cremona group of rank 2},
+\href{https://arxiv.org/abs/1610.09654v3}{arXiv:1610.09654v3}.
+\bibitem{Yuan} X. Yuan, \emph{Big line bundles over arithmetic varieties},
+\href{https://arxiv.org/abs/math/0612424}{arXiv:math/0612424}.
+\end{thebibliography}
+\end{document}
+
